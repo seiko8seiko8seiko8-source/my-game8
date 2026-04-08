@@ -1,0 +1,1928 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>🏰 FLAG KINGDOM</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+html,body{background:#1a1a2e;color:#fff;font-family:-apple-system,BlinkMacSystemFont,'Hiragino Sans',sans-serif;padding:8px;min-height:100vh;}
+#app{max-width:640px;margin:0 auto;}
+.ttl{text-align:center;padding:12px 0 8px;}
+.ttl h1{font-size:24px;font-weight:900;color:#f5a623;letter-spacing:2px;}
+.ttl .fl{font-size:18px;margin:4px 0;}
+.ttl .sub{font-size:10px;color:#aaa;}
+.card{background:#16213e;border:1px solid #2a3a5e;border-radius:12px;padding:12px;margin-bottom:8px;}
+.ctitle{font-size:13px;font-weight:700;color:#f5a623;margin-bottom:8px;}
+.fg{margin-bottom:10px;}
+.fg label{display:block;font-size:13px;color:#aaa;margin-bottom:5px;}
+.fg input,.fg select{display:block;width:100%;font-size:16px;padding:12px;border:2px solid #2a3a5e;border-radius:9px;background:#0f3460;color:#fff;outline:none;-webkit-appearance:menulist-button;appearance:menulist;}
+.fg input{-webkit-appearance:none;appearance:none;}
+.fg input:focus,.fg select:focus{border-color:#e94560;}
+.fg input::placeholder{color:#6677aa;}
+.fg select option{background:#0f3460;color:#fff;}
+.divtxt{text-align:center;font-size:11px;color:#556;margin:6px 0;}
+.frow{display:flex;gap:8px;align-items:stretch;margin-bottom:0;}
+.frow .fg{flex:1;margin-bottom:0;}
+.errmsg{font-size:12px;color:#e94560;min-height:16px;margin-top:4px;}
+.btn-start{display:block;width:100%;padding:14px;border:none;border-radius:11px;background:linear-gradient(135deg,#e94560,#f5a623);color:#fff;font-size:16px;font-weight:800;cursor:pointer;margin-top:8px;}
+.btn-start:disabled{background:#2a2a4a;color:#556;}
+.btn-join{padding:12px 16px;border:none;border-radius:9px;background:#e94560;color:#fff;font-size:16px;font-weight:700;cursor:pointer;white-space:nowrap;flex-shrink:0;}
+.btn-ctrl{font-size:12px;padding:8px 11px;border:1px solid #2a3a5e;border-radius:7px;background:#16213e;color:#ccc;cursor:pointer;}
+.chips{display:flex;flex-wrap:wrap;gap:5px;min-height:22px;margin:6px 0;}
+.chip{display:flex;align-items:center;gap:4px;padding:4px 9px;border-radius:7px;border:1px solid;font-size:11px;}
+.chip img{width:22px;height:15px;border-radius:2px;object-fit:cover;}
+.sb{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:6px;}
+.scard{border:2px solid #2a3a5e;border-radius:9px;padding:5px 7px;text-align:center;min-width:62px;cursor:pointer;background:#0f1e3d;transition:all 0.2s;}
+.scard.on{border-color:#f5a623;transform:scale(1.06);box-shadow:0 0 8px rgba(245,166,35,0.4);}
+.scard img{width:32px;height:21px;display:block;margin:0 auto 2px;border-radius:2px;object-fit:cover;}
+.ss{font-size:13px;font-weight:700;}.sn{font-size:9px;color:#aaa;}.sk{font-size:8px;color:#777;}
+.tbanner{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:9px;margin-bottom:5px;border:2px solid #333;}
+.tbanner img{width:28px;height:19px;border-radius:2px;object-fit:cover;flex-shrink:0;}
+.tt{font-size:12px;font-weight:600;color:#eee;}
+.tbar{height:4px;background:#1a1a2e;border-radius:2px;margin-bottom:4px;overflow:hidden;}
+.tfill{height:100%;border-radius:2px;background:#44cc44;}
+.tinfo{font-size:10px;text-align:center;color:#aaa;margin-bottom:5px;min-height:13px;}
+.live{font-size:12px;font-weight:700;color:#f5a623;text-align:center;margin-bottom:5px;min-height:16px;}
+.mapwrap{border-radius:11px;padding:3px;border:4px solid #44aa44;background:#1a3a6e;margin-bottom:7px;overflow:hidden;transition:border-color 0.3s,box-shadow 0.3s;}
+#gc{display:block;cursor:pointer;touch-action:none;-webkit-user-select:none;user-select:none;}
+.legend{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:6px;}
+.lchip{display:flex;align-items:center;gap:3px;padding:2px 6px;border-radius:6px;font-size:10px;font-weight:700;border:1.5px solid;}
+.lchip img{width:16px;height:11px;border-radius:2px;object-fit:cover;}
+.crow{display:flex;align-items:center;gap:5px;margin-bottom:5px;}
+.crow img{width:18px;height:12px;border-radius:2px;object-fit:cover;flex-shrink:0;}
+.cname{font-size:10px;color:#eee;width:58px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;flex-shrink:0;}
+.cbg{flex:1;height:7px;background:#1a1a2e;border-radius:4px;overflow:hidden;}
+.cbar{height:100%;border-radius:4px;transition:width 0.4s;}
+.cpct{font-size:10px;color:#888;width:28px;text-align:right;flex-shrink:0;}
+.cbtn{font-size:11px;padding:4px 9px;border:none;border-radius:5px;background:#e94560;color:#fff;cursor:pointer;font-weight:700;flex-shrink:0;}
+.ctrl{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:7px;}
+.mvpband{background:linear-gradient(135deg,#f5a623,#e94560);border-radius:10px;padding:11px;text-align:center;margin-bottom:10px;}
+.mvpband .ml{font-size:10px;color:rgba(255,255,255,0.8);}.mvpband .mn{font-size:20px;font-weight:900;color:#fff;}.mvpband .ms{font-size:11px;color:rgba(255,255,255,0.85);}
+.rrow{display:flex;align-items:center;gap:7px;padding:7px 9px;border-radius:8px;margin-bottom:4px;}
+.rrow img{width:30px;height:20px;border-radius:2px;object-fit:cover;}
+.rnum{font-size:15px;font-weight:700;width:24px;}.rname{font-size:12px;flex:1;font-weight:600;}
+.rbg{height:5px;background:rgba(255,255,255,0.1);border-radius:3px;flex:2;}.rbar{height:100%;border-radius:3px;}
+.rscore{font-size:13px;font-weight:700;min-width:42px;text-align:right;}
+.sharerow{display:flex;gap:6px;margin-top:8px;}
+.sharex{flex:1;padding:9px;border:none;border-radius:8px;background:#000;color:#fff;font-size:12px;font-weight:700;cursor:pointer;}
+.sharec{flex:1;padding:9px;border:1px solid #333;border-radius:8px;background:#0f3460;color:#fff;font-size:12px;font-weight:700;cursor:pointer;}
+.ov{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.82);z-index:7000;align-items:center;justify-content:center;}
+.ov.show{display:flex;}
+.popbox{background:#16213e;border:2px solid #f5a623;border-radius:14px;padding:14px;max-width:300px;width:92%;max-height:85vh;overflow-y:auto;}
+.pophead{display:flex;align-items:center;gap:9px;margin-bottom:9px;}
+.pophead img{width:42px;height:28px;border-radius:4px;object-fit:cover;}
+.popttl{font-size:15px;font-weight:800;color:#f5a623;}.popcnt{font-size:11px;color:#aaa;}
+.popsc{text-align:center;font-size:12px;color:#aaa;margin-bottom:9px;}
+.popsc span{font-size:22px;font-weight:900;color:#f5a623;}
+.mitem{display:flex;align-items:center;gap:7px;padding:6px 8px;background:rgba(255,255,255,0.05);border-radius:6px;margin-bottom:3px;}
+.mnum{font-size:11px;color:#777;width:16px;}.mname{font-size:13px;font-weight:600;flex:1;}
+.mbadge{font-size:9px;padding:1px 5px;border-radius:4px;background:#e94560;color:#fff;}
+.popjoin{width:100%;padding:9px;border:none;border-radius:8px;background:linear-gradient(135deg,#e94560,#f5a623);color:#fff;font-size:13px;font-weight:800;cursor:pointer;margin:9px 0 5px;}
+.popclose{width:100%;padding:6px;border:1px solid #333;border-radius:7px;background:transparent;color:#aaa;font-size:11px;cursor:pointer;}
+.entryov{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.92);z-index:9999;align-items:center;justify-content:center;flex-direction:column;}
+.entryov.show{display:flex;}
+.entryov img{width:100px;height:67px;border-radius:9px;border:3px solid #f5a623;object-fit:cover;}
+.ename{font-size:24px;font-weight:900;color:#fff;margin-top:10px;text-align:center;}
+.esub{font-size:13px;color:#f5a623;margin-top:4px;text-align:center;}
+.etap{font-size:10px;color:#555;margin-top:12px;}
+</style>
+</head>
+<body>
+
+<div id="entryOv" class="entryov" onclick="this.classList.remove('show')">
+  <img id="entryImg" src="" alt="">
+  <div class="ename" id="entryName"></div>
+  <div class="esub" id="entrySub"></div>
+  <div class="etap" id="etapTxt">Tap to close / タップで閉じる</div>
+</div>
+
+<div id="popOv" class="ov" onclick="if(event.target===this)closePop()">
+  <div class="popbox">
+    <div class="pophead"><img id="popImg" src="" alt=""><div><div class="popttl" id="popTtl"></div><div class="popcnt" id="popCnt"></div></div></div>
+    <div class="popsc"><span id="popCellsLbl">Cells</span>: <span id="popScore">0</span></div>
+    <div id="popMembers"></div>
+    <button class="popjoin" id="popJoinBtn" onclick="joinFromPop()">🔥 Join this team!</button>
+    <button class="popclose" id="popCloseBtn" onclick="closePop()">✕ Close</button>
+  </div>
+</div>
+
+<div id="app">
+  <div class="ttl">
+    <div style="font-size:22px;">👑</div>
+    <h1>🏰 FLAG KINGDOM 🌍</h1>
+    <div class="fl">🇯🇵🇺🇸🇫🇷🇧🇷🇩🇪🇰🇷</div>
+    <div class="sub" id="ttlSub">✨ Conquer the world with your flag! ✨</div>
+  </div>
+
+  <div id="joinSec" class="card">
+    <div class="ctitle" id="joinTitle">⚔️ Register to Play (2–8 Countries)</div>
+    <div class="fg">
+      <label id="lblName">① Enter your name</label>
+      <input type="text" id="nickIn" placeholder="e.g. Yuka, Tom, Sakura" maxlength="10" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+    </div>
+    <div class="fg">
+      <label id="lblCountry">② Select your country</label>
+      <select id="ctSelect" size="1" onchange="onCountrySelect(this.value)">
+        <option value="" id="selPlaceholder">▼ Select a country</option>
+      </select>
+    </div>
+    <div class="divtxt" id="divOrText">── Or type country name directly ──</div>
+    <div class="frow">
+      <div class="fg">
+        <input type="text" id="ctText" placeholder="Greece, Mali, Japan…" maxlength="30" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+      </div>
+      <button class="btn-join" id="btnJoin" onclick="doAdd()">Join！🔥</button>
+    </div>
+    <div class="errmsg" id="errMsg"></div>
+    <div class="chips" id="chips"></div>
+    <button class="btn-start" id="startBtn" onclick="startGame()" disabled>🚀 GAME START！🏰</button>
+  </div>
+
+  <div id="gameSec" style="display:none;">
+    <div class="legend" id="legend"></div>
+    <div class="sb" id="sb"></div>
+    <div class="tbanner" id="tbanner"></div>
+    <div class="tbar"><div class="tfill" id="tfill" style="width:100%;"></div></div>
+    <div class="tinfo" id="tinfo"></div>
+    <div class="live" id="live">⚔️ Battle is ready!</div>
+    <div class="mapwrap" id="mapwrap"><canvas id="gc"></canvas></div>
+    <div class="card">
+      <div class="ctitle" id="cheerTitle">🎉 Cheer Gauge</div>
+      <div id="cheerEl"></div>
+    </div>
+    <div id="midSec" class="card" style="display:none;">
+      <div class="ctitle" id="midTitle">⚔️ Join Mid-Game!</div>
+      <div class="fg">
+        <label id="midLblName">Name</label>
+        <input type="text" id="midNick" placeholder="Enter name" maxlength="10" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+      </div>
+      <div class="fg">
+        <label id="midLblCountry">Country</label>
+        <select id="midSel" size="1">
+          <option value="" id="midSelPlaceholder">▼ Select a country</option>
+        </select>
+      </div>
+      <div class="errmsg" id="midErr"></div>
+      <button class="btn-join" id="midJoinBtn" style="width:100%;padding:12px;font-size:16px;" onclick="doMidJoin()">Join this team！🔥</button>
+    </div>
+    <div class="ctrl">
+      <button class="btn-ctrl" id="midToggleBtn" onclick="toggleMid()">➕ Join</button>
+      <button class="btn-ctrl" id="hintBtn" onclick="toggleHint()">💡 Hint</button>
+      <button class="btn-ctrl" id="sndBtn" onclick="toggleSnd()">🔊 Sound ON</button>
+      <button class="btn-ctrl" id="resetBtn" style="color:#e94560;" onclick="confirmReset()">🔄 Reset</button>
+    </div>
+  </div>
+
+  <div id="resultSec" style="display:none;">
+    <div class="card" id="resultEl"></div>
+    <div class="ctrl"><button class="btn-ctrl" id="playAgainBtn" onclick="doReset()">🔄 Play Again！</button></div>
+  </div>
+</div>
+
+<script>
+// =============================================
+// 多言語辞書データ（100カ国対応）
+// =============================================
+const LANG_DICT = {
+  // 日本語
+  ja:{
+    subtl:'✨ 世界の国旗で陣地を制覇せよ！ ✨',
+    joinTitle:'⚔️ 参加登録（2〜8カ国）',
+    lblName:'① あなたの名前を入力',
+    lblCountry:'② 国を選択（リストから選ぶ）',
+    divOr:'── または国名を直接入力 ──',
+    nickPh:'例：ユウカ、トム、さくら',
+    ctPh:'ギリシャ、まり、mali…',
+    btnJoin:'参戦！🔥',
+    btnStart:'🚀 ゲームスタート！🏰',
+    selPh:'▼ 国を選んでください',
+    cheerTitle:'🎉 応援ゲージ',
+    midTitle:'⚔️ 途中参戦！（ゲームは続きから）',
+    midLblName:'名前',
+    midLblCountry:'国を選択',
+    midNickPh:'名前を入力',
+    midJoinBtn:'このチームで参戦！🔥',
+    midToggle:'➕ 途中参戦',
+    hint:'💡 ヒント',
+    hintOff:'💡 ヒントOFF',
+    sndOn:'🔊 音あり',
+    sndOff:'🔇 音なし',
+    resetBtn:'🔄 リセット',
+    playAgain:'🔄 もう一度！',
+    popCells:'マス数',
+    popJoin:'🔥 このチームに参戦！',
+    popClose:'✕ 閉じる',
+    tapClose:'タップで閉じる',
+    battleReady:'⚔️ 戦場の準備完了！',
+    noSea:'🌊 海には置けません！',
+    occupied:'⛔ すでに占領済み！',
+    plantFlag:(nick,cn)=>`🏳️ ${nick}が${cn}の旗を立てた！`,
+    letsGo:'さあ、本番だ！',
+    holdsLine:(nick)=>`${nick}が陣地を固める…`,
+    timeout:(cn)=>`⏩ ${cn} タイムアウト！次のチームへ`,
+    autoReset:'⏰ 5分間操作なし — 自動リセット！',
+    resetDone:'🔄 リセット！新たな戦いが始まる！',
+    gameBegin:'⚔️ FLAG KINGDOM 開幕！最初の一手を！',
+    bigCapture:(nick,n)=>`⚡ ${nick}が${n}マス大量奪取！！`,
+    attack:(nick,n)=>`🔥 ${nick}の猛攻！${n}マス制圧！`,
+    capture3:(nick,n)=>`🎯 ${nick}が${n}マス奪取！`,
+    capture1:(nick,n)=>`${nick}が${n}マスを奪った！`,
+    cheerUp:(cn)=>`🎉 ${cn}への応援ゲージ上昇！`,
+    midJoined:(nick,cn)=>`🔥 ${nick}が${cn}で途中参戦！`,
+    joined:(nick)=>`${nick} が参戦！`,
+    joinedMsg:(cn)=>`${cn} が戦場に降り立った！`,
+    joinedTeam:(cn)=>`${cn} チームに加わった！`,
+    nowTurn:'▶今の番',
+    turnMsg:(cn,who,setup)=>`${cn}（${who}）の番！誰でも置けます${setup?' — 初期配置':''}`,
+    skipMsg:(n,cn,who)=>`⏱ ${n}秒 以内に ${cn}（${who}）が置かなければスキップ`,
+    errNeedName:'名前を入力してください！',
+    errNeedCountry:'国を選択または入力してください',
+    errMax:'最大8カ国',
+    errNeedNameMid:'名前を入力してください',
+    errNeedCountryMid:'国を選んでください',
+    errMaxMid:'最大8カ国まで',
+    errMin:'2カ国以上必要',
+    loadingFlags:'🏳️ 国旗を読み込み中…',
+    mvpLabel:'👑 MVP',
+    mvpSub:(cn,n)=>`${cn} · ${n}マス制覇！`,
+    gameOver:'🏆 GAME OVER！',
+    shareText:(nick,cn,n)=>`🏰 FLAG KINGDOMで${nick}（${cn}）が優勝！${n}マス制覇！ #FlagKingdom`,
+    shareX:'𝕏 Xでシェア',
+    shareCopy:'📋 コピー',
+    copied:'コピーしました！',
+    resetConfirm:'リセットしますか？',
+    supportMsg:'☕ このゲームが楽しかったら作者を応援してください！',
+    secRemain:(n,cn,who)=>`⏱ ${n}秒 ${cn}（${who}）が置かなければスキップ`,
+  },
+  // English
+  en:{
+    subtl:'✨ Conquer the world with your flag! ✨',
+    joinTitle:'⚔️ Register to Play (2–8 Countries)',
+    lblName:'① Enter your name',
+    lblCountry:'② Select your country',
+    divOr:'── Or type country name directly ──',
+    nickPh:'e.g. Yuka, Tom, Sakura',
+    ctPh:'Greece, Mali, Japan…',
+    btnJoin:'Join！🔥',
+    btnStart:'🚀 GAME START！🏰',
+    selPh:'▼ Select a country',
+    cheerTitle:'🎉 Cheer Gauge',
+    midTitle:'⚔️ Join Mid-Game! (Game continues)',
+    midLblName:'Name',
+    midLblCountry:'Country',
+    midNickPh:'Enter name',
+    midJoinBtn:'Join this team！🔥',
+    midToggle:'➕ Join',
+    hint:'💡 Hint',
+    hintOff:'💡 Hint OFF',
+    sndOn:'🔊 Sound ON',
+    sndOff:'🔇 Sound OFF',
+    resetBtn:'🔄 Reset',
+    playAgain:'🔄 Play Again！',
+    popCells:'Cells',
+    popJoin:'🔥 Join this team!',
+    popClose:'✕ Close',
+    tapClose:'Tap to close',
+    battleReady:'⚔️ Battle is ready!',
+    noSea:'🌊 Cannot place on the sea!',
+    occupied:'⛔ Already occupied!',
+    plantFlag:(nick,cn)=>`🏳️ ${nick} planted the ${cn} flag!`,
+    letsGo:"Let's go!",
+    holdsLine:(nick)=>`${nick} holds the line…`,
+    timeout:(cn)=>`⏩ ${cn} timed out! Next team`,
+    autoReset:'⏰ 5 min no action — Auto Reset!',
+    resetDone:'🔄 Reset! New battle begins!',
+    gameBegin:'⚔️ FLAG KINGDOM begins! Make your first move!',
+    bigCapture:(nick,n)=>`⚡ ${nick} massive capture! ${n} cells!`,
+    attack:(nick,n)=>`🔥 ${nick} fierce attack! ${n} cells!`,
+    capture3:(nick,n)=>`🎯 ${nick} captured ${n} cells!`,
+    capture1:(nick,n)=>`${nick} took ${n} cells!`,
+    cheerUp:(cn)=>`🎉 ${cn} cheer gauge up!`,
+    midJoined:(nick,cn)=>`🔥 ${nick} joined ${cn} mid-game!`,
+    joined:(nick)=>`${nick} joined!`,
+    joinedMsg:(cn)=>`${cn} entered the battlefield!`,
+    joinedTeam:(cn)=>`Joined ${cn} team!`,
+    nowTurn:'▶ Now',
+    turnMsg:(cn,who,setup)=>`${cn} (${who}) — Anyone can play!${setup?' — First piece':''}`,
+    skipMsg:(n,cn,who)=>`⏱ ${n}s left for ${cn} (${who}) or skip`,
+    errNeedName:'Enter your name!',
+    errNeedCountry:'Select or type a country',
+    errMax:'Max 8 countries',
+    errNeedNameMid:'Enter your name',
+    errNeedCountryMid:'Select a country',
+    errMaxMid:'Max 8 countries',
+    errMin:'Need 2 or more countries',
+    loadingFlags:'🏳️ Loading flags…',
+    mvpLabel:'👑 MVP',
+    mvpSub:(cn,n)=>`${cn} · ${n} cells conquered!`,
+    gameOver:'🏆 GAME OVER!',
+    shareText:(nick,cn,n)=>`🏰 ${nick} (${cn}) won FLAG KINGDOM! ${n} cells conquered! #FlagKingdom`,
+    shareX:'𝕏 Share on X',
+    shareCopy:'📋 Copy',
+    copied:'Copied!',
+    resetConfirm:'Reset the game?',
+    supportMsg:'☕ Enjoyed the game? Support the creator!',
+    secRemain:(n,cn,who)=>`⏱ ${n}s left — ${cn} (${who}) place or skip`,
+  },
+  // Français
+  fr:{
+    subtl:'✨ Conquérez le monde avec votre drapeau！ ✨',
+    joinTitle:'⚔️ Inscription (2–8 pays)',
+    lblName:'① Votre nom',
+    lblCountry:'② Sélectionnez votre pays',
+    divOr:'── Ou saisissez le nom du pays ──',
+    nickPh:'ex. Yuka, Tom, Sakura',
+    ctPh:'Grèce, Mali, Japon…',
+    btnJoin:'Rejoindre！🔥',
+    btnStart:'🚀 DÉMARRER！🏰',
+    selPh:'▼ Sélectionnez un pays',
+    cheerTitle:'🎉 Jauge de soutien',
+    midTitle:'⚔️ Rejoindre en cours de partie！',
+    midLblName:'Nom',
+    midLblCountry:'Pays',
+    midNickPh:'Entrez votre nom',
+    midJoinBtn:'Rejoindre cette équipe！🔥',
+    midToggle:'➕ Rejoindre',
+    hint:'💡 Indice',
+    hintOff:'💡 Indice OFF',
+    sndOn:'🔊 Son activé',
+    sndOff:'🔇 Son désactivé',
+    resetBtn:'🔄 Réinitialiser',
+    playAgain:'🔄 Rejouer！',
+    popCells:'Cases',
+    popJoin:'🔥 Rejoindre cette équipe！',
+    popClose:'✕ Fermer',
+    tapClose:'Appuyez pour fermer',
+    battleReady:'⚔️ La bataille est prête！',
+    noSea:'🌊 Impossible de placer sur la mer！',
+    occupied:'⛔ Déjà occupé！',
+    plantFlag:(nick,cn)=>`🏳️ ${nick} a planté le drapeau de ${cn}！`,
+    letsGo:'Allons-y！',
+    holdsLine:(nick)=>`${nick} tient sa position…`,
+    timeout:(cn)=>`⏩ ${cn} temps écoulé！ Équipe suivante`,
+    autoReset:'⏰ 5 min sans action — Réinitialisation auto！',
+    resetDone:'🔄 Réinitialisation！ Nouvelle bataille！',
+    gameBegin:'⚔️ FLAG KINGDOM commence！ Premier coup！',
+    bigCapture:(nick,n)=>`⚡ ${nick} capture massive！ ${n} cases！`,
+    attack:(nick,n)=>`🔥 Attaque féroce de ${nick}！ ${n} cases！`,
+    capture3:(nick,n)=>`🎯 ${nick} a capturé ${n} cases！`,
+    capture1:(nick,n)=>`${nick} a pris ${n} cases！`,
+    cheerUp:(cn)=>`🎉 Jauge de ${cn} monte！`,
+    midJoined:(nick,cn)=>`🔥 ${nick} a rejoint ${cn}！`,
+    joined:(nick)=>`${nick} a rejoint！`,
+    joinedMsg:(cn)=>`${cn} entre dans la bataille！`,
+    joinedTeam:(cn)=>`A rejoint l'équipe ${cn}！`,
+    nowTurn:'▶ Tour',
+    turnMsg:(cn,who,setup)=>`${cn} (${who}) — Tout le monde peut jouer！${setup?' — 1ère pièce':''}`,
+    skipMsg:(n,cn,who)=>`⏱ ${n}s pour ${cn} (${who}) ou passer`,
+    errNeedName:'Entrez votre nom！',
+    errNeedCountry:'Sélectionnez ou saisissez un pays',
+    errMax:'Max 8 pays',
+    errNeedNameMid:'Entrez votre nom',
+    errNeedCountryMid:'Sélectionnez un pays',
+    errMaxMid:'Max 8 pays',
+    errMin:'2 pays minimum',
+    loadingFlags:'🏳️ Chargement des drapeaux…',
+    mvpLabel:'👑 MVP',
+    mvpSub:(cn,n)=>`${cn} · ${n} cases conquises！`,
+    gameOver:'🏆 PARTIE TERMINÉE！',
+    shareText:(nick,cn,n)=>`🏰 ${nick} (${cn}) a gagné FLAG KINGDOM！ ${n} cases！ #FlagKingdom`,
+    shareX:'𝕏 Partager sur X',
+    shareCopy:'📋 Copier',
+    copied:'Copié！',
+    resetConfirm:'Réinitialiser le jeu？',
+    supportMsg:'☕ Vous avez aimé？ Soutenez le créateur！',
+    secRemain:(n,cn,who)=>`⏱ ${n}s — ${cn} (${who}) jouer ou passer`,
+  },
+  // Deutsch
+  de:{
+    subtl:'✨ Erobere die Welt mit deiner Flagge！ ✨',
+    joinTitle:'⚔️ Anmeldung (2–8 Länder)',
+    lblName:'① Dein Name',
+    lblCountry:'② Wähle dein Land',
+    divOr:'── Oder Ländernamen eingeben ──',
+    nickPh:'z.B. Yuka, Tom, Sakura',
+    ctPh:'Griechenland, Mali…',
+    btnJoin:'Mitmachen！🔥',
+    btnStart:'🚀 SPIEL STARTEN！🏰',
+    selPh:'▼ Land auswählen',
+    cheerTitle:'🎉 Jubel-Anzeige',
+    midTitle:'⚔️ Mitten im Spiel beitreten！',
+    midLblName:'Name',
+    midLblCountry:'Land',
+    midNickPh:'Namen eingeben',
+    midJoinBtn:'Team beitreten！🔥',
+    midToggle:'➕ Beitreten',
+    hint:'💡 Hinweis',
+    hintOff:'💡 Hinweis AUS',
+    sndOn:'🔊 Ton AN',
+    sndOff:'🔇 Ton AUS',
+    resetBtn:'🔄 Zurücksetzen',
+    playAgain:'🔄 Nochmal spielen！',
+    popCells:'Felder',
+    popJoin:'🔥 Diesem Team beitreten！',
+    popClose:'✕ Schließen',
+    tapClose:'Tippen zum Schließen',
+    battleReady:'⚔️ Schlachtfeld bereit！',
+    noSea:'🌊 Kein Platz im Meer！',
+    occupied:'⛔ Bereits besetzt！',
+    plantFlag:(nick,cn)=>`🏳️ ${nick} hat die ${cn}-Flagge gepflanzt！`,
+    letsGo:'Los geht es！',
+    holdsLine:(nick)=>`${nick} hält die Stellung…`,
+    timeout:(cn)=>`⏩ ${cn} Zeitüberschreitung！ Nächstes Team`,
+    autoReset:'⏰ 5 Min. keine Aktion — Auto-Reset！',
+    resetDone:'🔄 Zurückgesetzt！ Neues Spiel！',
+    gameBegin:'⚔️ FLAG KINGDOM beginnt！ Erster Zug！',
+    bigCapture:(nick,n)=>`⚡ ${nick} Massenangriff！ ${n} Felder！`,
+    attack:(nick,n)=>`🔥 ${nick} wilder Angriff！ ${n} Felder！`,
+    capture3:(nick,n)=>`🎯 ${nick} erobert ${n} Felder！`,
+    capture1:(nick,n)=>`${nick} nimmt ${n} Felder！`,
+    cheerUp:(cn)=>`🎉 Jubel für ${cn} steigt！`,
+    midJoined:(nick,cn)=>`🔥 ${nick} tritt ${cn} bei！`,
+    joined:(nick)=>`${nick} ist dabei！`,
+    joinedMsg:(cn)=>`${cn} betritt das Schlachtfeld！`,
+    joinedTeam:(cn)=>`Team ${cn} beigetreten！`,
+    nowTurn:'▶ Jetzt',
+    turnMsg:(cn,who,setup)=>`${cn} (${who}) — Jeder kann spielen！${setup?' — Erster Stein':''}`,
+    skipMsg:(n,cn,who)=>`⏱ ${n}s für ${cn} (${who}) oder überspringen`,
+    errNeedName:'Name eingeben！',
+    errNeedCountry:'Land auswählen oder eingeben',
+    errMax:'Max. 8 Länder',
+    errNeedNameMid:'Name eingeben',
+    errNeedCountryMid:'Land auswählen',
+    errMaxMid:'Max. 8 Länder',
+    errMin:'Mindestens 2 Länder',
+    loadingFlags:'🏳️ Flaggen laden…',
+    mvpLabel:'👑 MVP',
+    mvpSub:(cn,n)=>`${cn} · ${n} Felder erobert！`,
+    gameOver:'🏆 SPIEL VORBEI！',
+    shareText:(nick,cn,n)=>`🏰 ${nick} (${cn}) gewinnt FLAG KINGDOM！ ${n} Felder！ #FlagKingdom`,
+    shareX:'𝕏 Auf X teilen',
+    shareCopy:'📋 Kopieren',
+    copied:'Kopiert！',
+    resetConfirm:'Spiel zurücksetzen？',
+    supportMsg:'☕ Hat es Spaß gemacht？ Unterstütze den Ersteller！',
+    secRemain:(n,cn,who)=>`⏱ ${n}s — ${cn} (${who}) spielen oder überspringen`,
+  },
+  // Español
+  es:{
+    subtl:'✨ ¡Conquista el mundo con tu bandera！ ✨',
+    joinTitle:'⚔️ Registro (2–8 países)',
+    lblName:'① Tu nombre',
+    lblCountry:'② Selecciona tu país',
+    divOr:'── O escribe el nombre del país ──',
+    nickPh:'ej. Yuka, Tom, Sakura',
+    ctPh:'Grecia, Mali, Japón…',
+    btnJoin:'¡Unirse！🔥',
+    btnStart:'🚀 ¡EMPEZAR！🏰',
+    selPh:'▼ Seleccionar país',
+    cheerTitle:'🎉 Barra de apoyo',
+    midTitle:'⚔️ ¡Unirse en medio del juego！',
+    midLblName:'Nombre',
+    midLblCountry:'País',
+    midNickPh:'Ingresa tu nombre',
+    midJoinBtn:'¡Unirse a este equipo！🔥',
+    midToggle:'➕ Unirse',
+    hint:'💡 Pista',
+    hintOff:'💡 Pista OFF',
+    sndOn:'🔊 Sonido ON',
+    sndOff:'🔇 Sonido OFF',
+    resetBtn:'🔄 Reiniciar',
+    playAgain:'🔄 ¡Jugar de nuevo！',
+    popCells:'Casillas',
+    popJoin:'🔥 ¡Unirse a este equipo！',
+    popClose:'✕ Cerrar',
+    tapClose:'Toca para cerrar',
+    battleReady:'⚔️ ¡Batalla lista！',
+    noSea:'🌊 ¡No se puede colocar en el mar！',
+    occupied:'⛔ ¡Ya ocupado！',
+    plantFlag:(nick,cn)=>`🏳️ ¡${nick} plantó la bandera de ${cn}！`,
+    letsGo:'¡Vamos！',
+    holdsLine:(nick)=>`${nick} mantiene la posición…`,
+    timeout:(cn)=>`⏩ ¡${cn} tiempo agotado！ Siguiente equipo`,
+    autoReset:'⏰ 5 min sin acción — ¡Reinicio auto！',
+    resetDone:'🔄 ¡Reiniciado！ ¡Nueva batalla！',
+    gameBegin:'⚔️ ¡FLAG KINGDOM comienza！ ¡Primer movimiento！',
+    bigCapture:(nick,n)=>`⚡ ¡${nick} captura masiva！ ${n} casillas！`,
+    attack:(nick,n)=>`🔥 ¡Ataque feroz de ${nick}！ ${n} casillas！`,
+    capture3:(nick,n)=>`🎯 ¡${nick} capturó ${n} casillas！`,
+    capture1:(nick,n)=>`¡${nick} tomó ${n} casillas！`,
+    cheerUp:(cn)=>`🎉 ¡Barra de ${cn} sube！`,
+    midJoined:(nick,cn)=>`🔥 ¡${nick} se unió a ${cn}！`,
+    joined:(nick)=>`¡${nick} se unió！`,
+    joinedMsg:(cn)=>`¡${cn} entra al campo de batalla！`,
+    joinedTeam:(cn)=>`¡Unido al equipo ${cn}！`,
+    nowTurn:'▶ Turno',
+    turnMsg:(cn,who,setup)=>`${cn} (${who}) — ¡Cualquiera puede jugar！${setup?' — Primera pieza':''}`,
+    skipMsg:(n,cn,who)=>`⏱ ${n}s para ${cn} (${who}) o pasar`,
+    errNeedName:'¡Ingresa tu nombre！',
+    errNeedCountry:'Selecciona o escribe un país',
+    errMax:'Máx. 8 países',
+    errNeedNameMid:'Ingresa tu nombre',
+    errNeedCountryMid:'Selecciona un país',
+    errMaxMid:'Máx. 8 países',
+    errMin:'Mínimo 2 países',
+    loadingFlags:'🏳️ Cargando banderas…',
+    mvpLabel:'👑 MVP',
+    mvpSub:(cn,n)=>`${cn} · ¡${n} casillas conquistadas！`,
+    gameOver:'🏆 ¡FIN DEL JUEGO！',
+    shareText:(nick,cn,n)=>`🏰 ¡${nick} (${cn}) ganó FLAG KINGDOM！ ${n} casillas！ #FlagKingdom`,
+    shareX:'𝕏 Compartir en X',
+    shareCopy:'📋 Copiar',
+    copied:'¡Copiado！',
+    resetConfirm:'¿Reiniciar el juego？',
+    supportMsg:'☕ ¿Te gustó？ ¡Apoya al creador！',
+    secRemain:(n,cn,who)=>`⏱ ${n}s — ${cn} (${who}) jugar o pasar`,
+  },
+  // Português
+  pt:{
+    subtl:'✨ Conquiste o mundo com sua bandeira！ ✨',
+    joinTitle:'⚔️ Registro (2–8 países)',
+    lblName:'① Seu nome',
+    lblCountry:'② Selecione seu país',
+    divOr:'── Ou digite o nome do país ──',
+    nickPh:'ex. Yuka, Tom, Sakura',
+    ctPh:'Grécia, Mali, Japão…',
+    btnJoin:'Participar！🔥',
+    btnStart:'🚀 INICIAR JOGO！🏰',
+    selPh:'▼ Selecione um país',
+    cheerTitle:'🎉 Barra de torcida',
+    midTitle:'⚔️ Entrar no meio do jogo！',
+    midLblName:'Nome',
+    midLblCountry:'País',
+    midNickPh:'Digite seu nome',
+    midJoinBtn:'Entrar neste time！🔥',
+    midToggle:'➕ Entrar',
+    hint:'💡 Dica',
+    hintOff:'💡 Dica OFF',
+    sndOn:'🔊 Som ON',
+    sndOff:'🔇 Som OFF',
+    resetBtn:'🔄 Reiniciar',
+    playAgain:'🔄 Jogar novamente！',
+    popCells:'Casas',
+    popJoin:'🔥 Entrar neste time！',
+    popClose:'✕ Fechar',
+    tapClose:'Toque para fechar',
+    battleReady:'⚔️ Batalha pronta！',
+    noSea:'🌊 Não pode colocar no mar！',
+    occupied:'⛔ Já ocupado！',
+    plantFlag:(nick,cn)=>`🏳️ ${nick} plantou a bandeira de ${cn}！`,
+    letsGo:'Vamos！',
+    holdsLine:(nick)=>`${nick} mantém a posição…`,
+    timeout:(cn)=>`⏩ ${cn} tempo esgotado！ Próximo time`,
+    autoReset:'⏰ 5 min sem ação — Reinício auto！',
+    resetDone:'🔄 Reiniciado！ Nova batalha！',
+    gameBegin:'⚔️ FLAG KINGDOM começa！ Primeiro movimento！',
+    bigCapture:(nick,n)=>`⚡ ${nick} captura massiva！ ${n} casas！`,
+    attack:(nick,n)=>`🔥 Ataque feroz de ${nick}！ ${n} casas！`,
+    capture3:(nick,n)=>`🎯 ${nick} capturou ${n} casas！`,
+    capture1:(nick,n)=>`${nick} tomou ${n} casas！`,
+    cheerUp:(cn)=>`🎉 Torcida de ${cn} subiu！`,
+    midJoined:(nick,cn)=>`🔥 ${nick} entrou em ${cn}！`,
+    joined:(nick)=>`${nick} entrou！`,
+    joinedMsg:(cn)=>`${cn} entrou no campo de batalha！`,
+    joinedTeam:(cn)=>`Entrou no time ${cn}！`,
+    nowTurn:'▶ Vez',
+    turnMsg:(cn,who,setup)=>`${cn} (${who}) — Qualquer um pode jogar！${setup?' — Primeira peça':''}`,
+    skipMsg:(n,cn,who)=>`⏱ ${n}s para ${cn} (${who}) ou pular`,
+    errNeedName:'Digite seu nome！',
+    errNeedCountry:'Selecione ou digite um país',
+    errMax:'Máx. 8 países',
+    errNeedNameMid:'Digite seu nome',
+    errNeedCountryMid:'Selecione um país',
+    errMaxMid:'Máx. 8 países',
+    errMin:'Mínimo 2 países',
+    loadingFlags:'🏳️ Carregando bandeiras…',
+    mvpLabel:'👑 MVP',
+    mvpSub:(cn,n)=>`${cn} · ${n} casas conquistadas！`,
+    gameOver:'🏆 FIM DE JOGO！',
+    shareText:(nick,cn,n)=>`🏰 ${nick} (${cn}) venceu FLAG KINGDOM！ ${n} casas！ #FlagKingdom`,
+    shareX:'𝕏 Compartilhar no X',
+    shareCopy:'📋 Copiar',
+    copied:'Copiado！',
+    resetConfirm:'Reiniciar o jogo？',
+    supportMsg:'☕ Gostou？ Apoie o criador！',
+    secRemain:(n,cn,who)=>`⏱ ${n}s — ${cn} (${who}) jogar ou pular`,
+  },
+  // 中文
+  zh:{
+    subtl:'✨ 用你的国旗征服世界！ ✨',
+    joinTitle:'⚔️ 参赛登记（2–8国）',
+    lblName:'① 输入你的名字',
+    lblCountry:'② 选择你的国家',
+    divOr:'── 或直接输入国家名称 ──',
+    nickPh:'例：勇者、汤姆',
+    ctPh:'希腊、马里、日本…',
+    btnJoin:'参战！🔥',
+    btnStart:'🚀 游戏开始！🏰',
+    selPh:'▼ 请选择国家',
+    cheerTitle:'🎉 应援槽',
+    midTitle:'⚔️ 中途参战！（游戏继续）',
+    midLblName:'姓名',
+    midLblCountry:'选择国家',
+    midNickPh:'输入名字',
+    midJoinBtn:'加入本队！🔥',
+    midToggle:'➕ 中途参战',
+    hint:'💡 提示',
+    hintOff:'💡 提示 关',
+    sndOn:'🔊 音效 开',
+    sndOff:'🔇 音效 关',
+    resetBtn:'🔄 重置',
+    playAgain:'🔄 再玩一次！',
+    popCells:'格数',
+    popJoin:'🔥 加入本队！',
+    popClose:'✕ 关闭',
+    tapClose:'点击关闭',
+    battleReady:'⚔️ 战场准备就绪！',
+    noSea:'🌊 不能放在海洋上！',
+    occupied:'⛔ 已被占领！',
+    plantFlag:(nick,cn)=>`🏳️ ${nick}为${cn}插上旗帜！`,
+    letsGo:'正式开始！',
+    holdsLine:(nick)=>`${nick}巩固阵地…`,
+    timeout:(cn)=>`⏩ ${cn}超时！下一队`,
+    autoReset:'⏰ 5分钟无操作 — 自动重置！',
+    resetDone:'🔄 重置！新战役开始！',
+    gameBegin:'⚔️ FLAG KINGDOM 开幕！请走第一步！',
+    bigCapture:(nick,n)=>`⚡ ${nick}大量夺取！${n}格！`,
+    attack:(nick,n)=>`🔥 ${nick}猛攻！${n}格制压！`,
+    capture3:(nick,n)=>`🎯 ${nick}夺取${n}格！`,
+    capture1:(nick,n)=>`${nick}夺取了${n}格！`,
+    cheerUp:(cn)=>`🎉 ${cn}的应援槽上升！`,
+    midJoined:(nick,cn)=>`🔥 ${nick}加入${cn}！`,
+    joined:(nick)=>`${nick}参战！`,
+    joinedMsg:(cn)=>`${cn}进入战场！`,
+    joinedTeam:(cn)=>`加入${cn}队！`,
+    nowTurn:'▶ 当前',
+    turnMsg:(cn,who,setup)=>`${cn}（${who}）的回合！任何人都可以下${setup?' — 初始放置':''}`,
+    skipMsg:(n,cn,who)=>`⏱ ${n}秒内${cn}（${who}）未落子则跳过`,
+    errNeedName:'请输入名字！',
+    errNeedCountry:'请选择或输入国家',
+    errMax:'最多8个国家',
+    errNeedNameMid:'请输入名字',
+    errNeedCountryMid:'请选择国家',
+    errMaxMid:'最多8个国家',
+    errMin:'至少需要2个国家',
+    loadingFlags:'🏳️ 加载国旗中…',
+    mvpLabel:'👑 MVP',
+    mvpSub:(cn,n)=>`${cn} · 征服${n}格！`,
+    gameOver:'🏆 游戏结束！',
+    shareText:(nick,cn,n)=>`🏰 ${nick}（${cn}）赢得FLAG KINGDOM！征服${n}格！ #FlagKingdom`,
+    shareX:'𝕏 分享到X',
+    shareCopy:'📋 复制',
+    copied:'已复制！',
+    resetConfirm:'重置游戏？',
+    supportMsg:'☕ 喜欢这个游戏？支持创作者！',
+    secRemain:(n,cn,who)=>`⏱ ${n}秒 — ${cn}（${who}）落子或跳过`,
+  },
+  // 한국어
+  ko:{
+    subtl:'✨ 국기로 세계를 정복하라！ ✨',
+    joinTitle:'⚔️ 참가 등록 (2–8개국)',
+    lblName:'① 이름 입력',
+    lblCountry:'② 국가 선택',
+    divOr:'── 또는 국가명 직접 입력 ──',
+    nickPh:'예: 유카, 톰, 사쿠라',
+    ctPh:'그리스, 말리, 일본…',
+    btnJoin:'참전！🔥',
+    btnStart:'🚀 게임 시작！🏰',
+    selPh:'▼ 국가를 선택하세요',
+    cheerTitle:'🎉 응원 게이지',
+    midTitle:'⚔️ 중도 참전！ (게임 계속)',
+    midLblName:'이름',
+    midLblCountry:'국가 선택',
+    midNickPh:'이름 입력',
+    midJoinBtn:'이 팀에 참전！🔥',
+    midToggle:'➕ 중도 참전',
+    hint:'💡 힌트',
+    hintOff:'💡 힌트 OFF',
+    sndOn:'🔊 사운드 ON',
+    sndOff:'🔇 사운드 OFF',
+    resetBtn:'🔄 리셋',
+    playAgain:'🔄 다시 플레이！',
+    popCells:'칸수',
+    popJoin:'🔥 이 팀에 참전！',
+    popClose:'✕ 닫기',
+    tapClose:'탭하여 닫기',
+    battleReady:'⚔️ 전장 준비 완료！',
+    noSea:'🌊 바다에는 놓을 수 없습니다！',
+    occupied:'⛔ 이미 점령됨！',
+    plantFlag:(nick,cn)=>`🏳️ ${nick}이/가 ${cn} 깃발을 꽂았습니다！`,
+    letsGo:'이제 본격적으로！',
+    holdsLine:(nick)=>`${nick}이/가 진지를 굳힙니다…`,
+    timeout:(cn)=>`⏩ ${cn} 타임아웃！ 다음 팀으로`,
+    autoReset:'⏰ 5분 무작동 — 자동 리셋！',
+    resetDone:'🔄 리셋！ 새로운 전투 시작！',
+    gameBegin:'⚔️ FLAG KINGDOM 개막！ 첫 수를 놓으세요！',
+    bigCapture:(nick,n)=>`⚡ ${nick}이/가 ${n}칸 대량 점령！！`,
+    attack:(nick,n)=>`🔥 ${nick}의 맹공！ ${n}칸 제압！`,
+    capture3:(nick,n)=>`🎯 ${nick}이/가 ${n}칸 점령！`,
+    capture1:(nick,n)=>`${nick}이/가 ${n}칸을 빼앗았습니다！`,
+    cheerUp:(cn)=>`🎉 ${cn}의 응원 게이지 상승！`,
+    midJoined:(nick,cn)=>`🔥 ${nick}이/가 ${cn}에 중도 참전！`,
+    joined:(nick)=>`${nick}이/가 참전！`,
+    joinedMsg:(cn)=>`${cn}이/가 전장에 내려섰습니다！`,
+    joinedTeam:(cn)=>`${cn} 팀에 합류！`,
+    nowTurn:'▶ 현재 차례',
+    turnMsg:(cn,who,setup)=>`${cn}（${who}）의 차례！ 누구든 놓을 수 있습니다${setup?' — 초기 배치':''}`,
+    skipMsg:(n,cn,who)=>`⏱ ${n}초 내에 ${cn}（${who}）이/가 놓지 않으면 스킵`,
+    errNeedName:'이름을 입력하세요！',
+    errNeedCountry:'국가를 선택하거나 입력하세요',
+    errMax:'최대 8개국',
+    errNeedNameMid:'이름을 입력하세요',
+    errNeedCountryMid:'국가를 선택하세요',
+    errMaxMid:'최대 8개국',
+    errMin:'2개국 이상 필요',
+    loadingFlags:'🏳️ 국기 로딩 중…',
+    mvpLabel:'👑 MVP',
+    mvpSub:(cn,n)=>`${cn} · ${n}칸 정복！`,
+    gameOver:'🏆 게임 종료！',
+    shareText:(nick,cn,n)=>`🏰 ${nick}（${cn}）이/가 FLAG KINGDOM 우승！ ${n}칸 정복！ #FlagKingdom`,
+    shareX:'𝕏 X에 공유',
+    shareCopy:'📋 복사',
+    copied:'복사됨！',
+    resetConfirm:'게임을 리셋하시겠습니까？',
+    supportMsg:'☕ 재밌었나요？ 제작자를 응원해 주세요！',
+    secRemain:(n,cn,who)=>`⏱ ${n}초 — ${cn}（${who}）놓거나 스킵`,
+  },
+  // हिन्दी
+  hi:{
+    subtl:'✨ अपने झंडे से दुनिया जीतो！ ✨',
+    joinTitle:'⚔️ पंजीकरण (2–8 देश)',
+    lblName:'① अपना नाम दर्ज करें',
+    lblCountry:'② अपना देश चुनें',
+    divOr:'── या देश का नाम टाइप करें ──',
+    nickPh:'उदा. युका, टॉम',
+    ctPh:'ग्रीस, माली, जापान…',
+    btnJoin:'शामिल हों！🔥',
+    btnStart:'🚀 खेल शुरू！🏰',
+    selPh:'▼ देश चुनें',
+    cheerTitle:'🎉 चीयर गेज',
+    midTitle:'⚔️ बीच में शामिल हों！',
+    midLblName:'नाम',
+    midLblCountry:'देश चुनें',
+    midNickPh:'नाम दर्ज करें',
+    midJoinBtn:'इस टीम में शामिल！🔥',
+    midToggle:'➕ शामिल हों',
+    hint:'💡 संकेत',
+    hintOff:'💡 संकेत बंद',
+    sndOn:'🔊 ध्वनि चालू',
+    sndOff:'🔇 ध्वनि बंद',
+    resetBtn:'🔄 रीसेट',
+    playAgain:'🔄 फिर खेलें！',
+    popCells:'सेल',
+    popJoin:'🔥 इस टीम में शामिल！',
+    popClose:'✕ बंद करें',
+    tapClose:'बंद करने के लिए टैप करें',
+    battleReady:'⚔️ युद्धक्षेत्र तैयार！',
+    noSea:'🌊 समुद्र पर नहीं रख सकते！',
+    occupied:'⛔ पहले से कब्जा！',
+    plantFlag:(nick,cn)=>`🏳️ ${nick} ने ${cn} का झंडा लगाया！`,
+    letsGo:'चलो शुरू！',
+    holdsLine:(nick)=>`${nick} मोर्चा थामे है…`,
+    timeout:(cn)=>`⏩ ${cn} का समय खत्म！ अगली टीम`,
+    autoReset:'⏰ 5 मिनट बिना कार्रवाई — स्वतः रीसेट！',
+    resetDone:'🔄 रीसेट！ नई लड़ाई！',
+    gameBegin:'⚔️ FLAG KINGDOM शुरू！ पहला कदम！',
+    bigCapture:(nick,n)=>`⚡ ${nick} ने ${n} सेल जीते！`,
+    attack:(nick,n)=>`🔥 ${nick} का हमला！ ${n} सेल！`,
+    capture3:(nick,n)=>`🎯 ${nick} ने ${n} सेल कब्जाए！`,
+    capture1:(nick,n)=>`${nick} ने ${n} सेल लिए！`,
+    cheerUp:(cn)=>`🎉 ${cn} का चीयर बढ़ा！`,
+    midJoined:(nick,cn)=>`🔥 ${nick} ने ${cn} जॉइन किया！`,
+    joined:(nick)=>`${nick} शामिल！`,
+    joinedMsg:(cn)=>`${cn} मैदान में！`,
+    joinedTeam:(cn)=>`${cn} टीम में शामिल！`,
+    nowTurn:'▶ अभी',
+    turnMsg:(cn,who,setup)=>`${cn} (${who}) — कोई भी खेल सकता है！${setup?' — पहला टुकड़ा':''}`,
+    skipMsg:(n,cn,who)=>`⏱ ${n}s में ${cn} (${who}) रखें या छोड़ें`,
+    errNeedName:'नाम दर्ज करें！',
+    errNeedCountry:'देश चुनें या टाइप करें',
+    errMax:'अधिकतम 8 देश',
+    errNeedNameMid:'नाम दर्ज करें',
+    errNeedCountryMid:'देश चुनें',
+    errMaxMid:'अधिकतम 8 देश',
+    errMin:'कम से कम 2 देश',
+    loadingFlags:'🏳️ झंडे लोड हो रहे हैं…',
+    mvpLabel:'👑 MVP',
+    mvpSub:(cn,n)=>`${cn} · ${n} सेल जीते！`,
+    gameOver:'🏆 खेल समाप्त！',
+    shareText:(nick,cn,n)=>`🏰 ${nick} (${cn}) ने FLAG KINGDOM जीता！ ${n} सेल！ #FlagKingdom`,
+    shareX:'𝕏 X पर शेयर',
+    shareCopy:'📋 कॉपी',
+    copied:'कॉपी हुआ！',
+    resetConfirm:'खेल रीसेट करें？',
+    supportMsg:'☕ मज़ा आया？ निर्माता को सपोर्ट करें！',
+    secRemain:(n,cn,who)=>`⏱ ${n}s — ${cn} (${who}) रखें या छोड़ें`,
+  },
+  // العربية
+  ar:{
+    subtl:'✨ اغزُ العالم بعلمك！ ✨',
+    joinTitle:'⚔️ التسجيل (2–8 دول)',
+    lblName:'① أدخل اسمك',
+    lblCountry:'② اختر بلدك',
+    divOr:'── أو اكتب اسم الدولة ──',
+    nickPh:'مثال: يوكا، توم',
+    ctPh:'اليونان، مالي…',
+    btnJoin:'انضم！🔥',
+    btnStart:'🚀 ابدأ اللعبة！🏰',
+    selPh:'▼ اختر دولة',
+    cheerTitle:'🎉 شريط التشجيع',
+    midTitle:'⚔️ الانضمام في منتصف اللعبة！',
+    midLblName:'الاسم',
+    midLblCountry:'اختر دولة',
+    midNickPh:'أدخل الاسم',
+    midJoinBtn:'انضم لهذا الفريق！🔥',
+    midToggle:'➕ انضمام',
+    hint:'💡 تلميح',
+    hintOff:'💡 تلميح إيقاف',
+    sndOn:'🔊 الصوت شغّال',
+    sndOff:'🔇 الصوت مطفأ',
+    resetBtn:'🔄 إعادة تعيين',
+    playAgain:'🔄 العب مجدداً！',
+    popCells:'خلايا',
+    popJoin:'🔥 انضم لهذا الفريق！',
+    popClose:'✕ إغلاق',
+    tapClose:'اضغط للإغلاق',
+    battleReady:'⚔️ الميدان جاهز！',
+    noSea:'🌊 لا يمكن الوضع في البحر！',
+    occupied:'⛔ محتلة بالفعل！',
+    plantFlag:(nick,cn)=>`🏳️ ${nick} زرع علم ${cn}！`,
+    letsGo:'هيا！',
+    holdsLine:(nick)=>`${nick} يثبّت مواقعه…`,
+    timeout:(cn)=>`⏩ انتهى وقت ${cn}！ الفريق التالي`,
+    autoReset:'⏰ 5 دقائق بلا تحرك — إعادة تعيين تلقائية！',
+    resetDone:'🔄 إعادة تعيين！ معركة جديدة！',
+    gameBegin:'⚔️ FLAG KINGDOM يبدأ！ أول خطوة！',
+    bigCapture:(nick,n)=>`⚡ ${nick} استولى على ${n} خلايا！`,
+    attack:(nick,n)=>`🔥 هجوم شرس من ${nick}！ ${n} خلايا！`,
+    capture3:(nick,n)=>`🎯 ${nick} استولى على ${n} خلايا！`,
+    capture1:(nick,n)=>`${nick} أخذ ${n} خلايا！`,
+    cheerUp:(cn)=>`🎉 شريط تشجيع ${cn} يرتفع！`,
+    midJoined:(nick,cn)=>`🔥 ${nick} انضم إلى ${cn}！`,
+    joined:(nick)=>`${nick} انضم！`,
+    joinedMsg:(cn)=>`${cn} دخل الميدان！`,
+    joinedTeam:(cn)=>`انضم لفريق ${cn}！`,
+    nowTurn:'▶ الدور',
+    turnMsg:(cn,who,setup)=>`${cn} (${who}) — أي شخص يمكنه اللعب！${setup?' — أول قطعة':''}`,
+    skipMsg:(n,cn,who)=>`⏱ ${n}ث لـ ${cn} (${who}) أو تخطي`,
+    errNeedName:'أدخل اسمك！',
+    errNeedCountry:'اختر أو اكتب دولة',
+    errMax:'بحد أقصى 8 دول',
+    errNeedNameMid:'أدخل اسمك',
+    errNeedCountryMid:'اختر دولة',
+    errMaxMid:'بحد أقصى 8 دول',
+    errMin:'دولتان على الأقل',
+    loadingFlags:'🏳️ تحميل الأعلام…',
+    mvpLabel:'👑 MVP',
+    mvpSub:(cn,n)=>`${cn} · ${n} خلية مفتوحة！`,
+    gameOver:'🏆 انتهت اللعبة！',
+    shareText:(nick,cn,n)=>`🏰 ${nick} (${cn}) فاز في FLAG KINGDOM！ ${n} خلية！ #FlagKingdom`,
+    shareX:'𝕏 مشاركة على X',
+    shareCopy:'📋 نسخ',
+    copied:'تم النسخ！',
+    resetConfirm:'إعادة تعيين اللعبة？',
+    supportMsg:'☕ استمتعت؟ ادعم المبدع！',
+    secRemain:(n,cn,who)=>`⏱ ${n}ث — ${cn} (${who}) العب أو تخطَّ`,
+  },
+  // Русский
+  ru:{
+    subtl:'✨ Завоюй мир своим флагом！ ✨',
+    joinTitle:'⚔️ Регистрация (2–8 стран)',
+    lblName:'① Введите имя',
+    lblCountry:'② Выберите страну',
+    divOr:'── Или введите название страны ──',
+    nickPh:'напр. Юка, Том',
+    ctPh:'Греция, Мали, Япония…',
+    btnJoin:'Участвовать！🔥',
+    btnStart:'🚀 НАЧАТЬ ИГРУ！🏰',
+    selPh:'▼ Выберите страну',
+    cheerTitle:'🎉 Шкала поддержки',
+    midTitle:'⚔️ Присоединиться в середине！',
+    midLblName:'Имя',
+    midLblCountry:'Выбор страны',
+    midNickPh:'Введите имя',
+    midJoinBtn:'Присоединиться！🔥',
+    midToggle:'➕ Войти',
+    hint:'💡 Подсказка',
+    hintOff:'💡 Подсказка ВЫКЛ',
+    sndOn:'🔊 Звук ВКЛ',
+    sndOff:'🔇 Звук ВЫКЛ',
+    resetBtn:'🔄 Сброс',
+    playAgain:'🔄 Играть снова！',
+    popCells:'Клетки',
+    popJoin:'🔥 Присоединиться！',
+    popClose:'✕ Закрыть',
+    tapClose:'Нажмите, чтобы закрыть',
+    battleReady:'⚔️ Поле боя готово！',
+    noSea:'🌊 Нельзя ставить на море！',
+    occupied:'⛔ Уже занято！',
+    plantFlag:(nick,cn)=>`🏳️ ${nick} поставил флаг ${cn}！`,
+    letsGo:'Поехали！',
+    holdsLine:(nick)=>`${nick} удерживает позицию…`,
+    timeout:(cn)=>`⏩ ${cn} — время вышло！ Следующая команда`,
+    autoReset:'⏰ 5 мин без действий — Авто сброс！',
+    resetDone:'🔄 Сброс！ Новая битва！',
+    gameBegin:'⚔️ FLAG KINGDOM начинается！ Первый ход！',
+    bigCapture:(nick,n)=>`⚡ ${nick} захватил ${n} клеток！`,
+    attack:(nick,n)=>`🔥 Натиск ${nick}！ ${n} клеток！`,
+    capture3:(nick,n)=>`🎯 ${nick} захватил ${n} клетки！`,
+    capture1:(nick,n)=>`${nick} взял ${n} клетку！`,
+    cheerUp:(cn)=>`🎉 Поддержка ${cn} растёт！`,
+    midJoined:(nick,cn)=>`🔥 ${nick} вошёл в ${cn}！`,
+    joined:(nick)=>`${nick} присоединился！`,
+    joinedMsg:(cn)=>`${cn} вышел на поле！`,
+    joinedTeam:(cn)=>`Присоединился к команде ${cn}！`,
+    nowTurn:'▶ Сейчас',
+    turnMsg:(cn,who,setup)=>`${cn} (${who}) — Любой может сыграть！${setup?' — Первый камень':''}`,
+    skipMsg:(n,cn,who)=>`⏱ ${n}с для ${cn} (${who}) или пропуск`,
+    errNeedName:'Введите имя！',
+    errNeedCountry:'Выберите или введите страну',
+    errMax:'Макс. 8 стран',
+    errNeedNameMid:'Введите имя',
+    errNeedCountryMid:'Выберите страну',
+    errMaxMid:'Макс. 8 стран',
+    errMin:'Нужно минимум 2 страны',
+    loadingFlags:'🏳️ Загрузка флагов…',
+    mvpLabel:'👑 MVP',
+    mvpSub:(cn,n)=>`${cn} · ${n} клеток завоёвано！`,
+    gameOver:'🏆 КОНЕЦ ИГРЫ！',
+    shareText:(nick,cn,n)=>`🏰 ${nick} (${cn}) победил в FLAG KINGDOM！ ${n} клеток！ #FlagKingdom`,
+    shareX:'𝕏 Поделиться на X',
+    shareCopy:'📋 Скопировать',
+    copied:'Скопировано！',
+    resetConfirm:'Сбросить игру？',
+    supportMsg:'☕ Понравилось？ Поддержи создателя！',
+    secRemain:(n,cn,who)=>`⏱ ${n}с — ${cn} (${who}) играй или пропусти`,
+  },
+  // Türkçe
+  tr:{
+    subtl:'✨ Bayrağınla dünyayı fethет！ ✨',
+    joinTitle:'⚔️ Kayıt (2–8 ülke)',
+    lblName:'① Adınızı girin',
+    lblCountry:'② Ülkenizi seçin',
+    divOr:'── Ya da ülke adını yazın ──',
+    nickPh:'örn. Yuka, Tom',
+    ctPh:'Yunanistan, Mali…',
+    btnJoin:'Katıl！🔥',
+    btnStart:'🚀 OYUNA BAŞLA！🏰',
+    selPh:'▼ Ülke seçin',
+    cheerTitle:'🎉 Tezahürat çubuğu',
+    midTitle:'⚔️ Oyun ortasında katıl！',
+    midLblName:'İsim',
+    midLblCountry:'Ülke seç',
+    midNickPh:'İsim girin',
+    midJoinBtn:'Bu takıma katıl！🔥',
+    midToggle:'➕ Katıl',
+    hint:'💡 İpucu',
+    hintOff:'💡 İpucu KAPALI',
+    sndOn:'🔊 Ses AÇIK',
+    sndOff:'🔇 Ses KAPALI',
+    resetBtn:'🔄 Sıfırla',
+    playAgain:'🔄 Tekrar oyna！',
+    popCells:'Hücreler',
+    popJoin:'🔥 Bu takıma katıl！',
+    popClose:'✕ Kapat',
+    tapClose:'Kapatmak için dokun',
+    battleReady:'⚔️ Savaş alanı hazır！',
+    noSea:'🌊 Denize yerleştiremezsiniz！',
+    occupied:'⛔ Zaten işgal altında！',
+    plantFlag:(nick,cn)=>`🏳️ ${nick} ${cn} bayrağını dikti！`,
+    letsGo:'Hadi başlayalım！',
+    holdsLine:(nick)=>`${nick} mevziyi tutuyor…`,
+    timeout:(cn)=>`⏩ ${cn} zaman aşımı！ Sonraki takım`,
+    autoReset:'⏰ 5 dk hareketsizlik — Otomatik sıfırlama！',
+    resetDone:'🔄 Sıfırlandı！ Yeni savaş！',
+    gameBegin:'⚔️ FLAG KINGDOM başlıyor！ İlk hamle！',
+    bigCapture:(nick,n)=>`⚡ ${nick} toplu ele geçirdi！ ${n} hücre！`,
+    attack:(nick,n)=>`🔥 ${nick} şiddetli saldırı！ ${n} hücre！`,
+    capture3:(nick,n)=>`🎯 ${nick} ${n} hücre ele geçirdi！`,
+    capture1:(nick,n)=>`${nick} ${n} hücre aldı！`,
+    cheerUp:(cn)=>`🎉 ${cn} tezahürat çubuğu yükseliyor！`,
+    midJoined:(nick,cn)=>`🔥 ${nick} ${cn} takımına katıldı！`,
+    joined:(nick)=>`${nick} katıldı！`,
+    joinedMsg:(cn)=>`${cn} savaş alanına girdi！`,
+    joinedTeam:(cn)=>`${cn} takımına katıldı！`,
+    nowTurn:'▶ Şimdi',
+    turnMsg:(cn,who,setup)=>`${cn} (${who}) — Herkes oynayabilir！${setup?' — İlk taş':''}`,
+    skipMsg:(n,cn,who)=>`⏱ ${n}s ${cn} (${who}) için veya atla`,
+    errNeedName:'Adınızı girin！',
+    errNeedCountry:'Ülke seçin veya yazın',
+    errMax:'Maks. 8 ülke',
+    errNeedNameMid:'Adınızı girin',
+    errNeedCountryMid:'Ülke seçin',
+    errMaxMid:'Maks. 8 ülke',
+    errMin:'En az 2 ülke gerekli',
+    loadingFlags:'🏳️ Bayraklar yükleniyor…',
+    mvpLabel:'👑 MVP',
+    mvpSub:(cn,n)=>`${cn} · ${n} hücre fethedildi！`,
+    gameOver:'🏆 OYUN BİTTİ！',
+    shareText:(nick,cn,n)=>`🏰 ${nick} (${cn}) FLAG KINGDOM'u kazandı！ ${n} hücre！ #FlagKingdom`,
+    shareX:'𝕏 X\'te paylaş',
+    shareCopy:'📋 Kopyala',
+    copied:'Kopyalandı！',
+    resetConfirm:'Oyunu sıfırla？',
+    supportMsg:'☕ Keyif aldınız mı？ Yaratıcıyı destekleyin！',
+    secRemain:(n,cn,who)=>`⏱ ${n}s — ${cn} (${who}) oyna veya atla`,
+  },
+  // Bahasa Indonesia
+  id:{
+    subtl:'✨ Taklukkan dunia dengan benderamu！ ✨',
+    joinTitle:'⚔️ Daftar (2–8 negara)',
+    lblName:'① Masukkan namamu',
+    lblCountry:'② Pilih negaramu',
+    divOr:'── Atau ketik nama negara ──',
+    nickPh:'mis. Yuka, Tom',
+    ctPh:'Yunani, Mali, Jepang…',
+    btnJoin:'Bergabung！🔥',
+    btnStart:'🚀 MULAI GAME！🏰',
+    selPh:'▼ Pilih negara',
+    cheerTitle:'🎉 Gauge Dukungan',
+    midTitle:'⚔️ Bergabung di tengah game！',
+    midLblName:'Nama',
+    midLblCountry:'Pilih negara',
+    midNickPh:'Masukkan nama',
+    midJoinBtn:'Bergabung tim ini！🔥',
+    midToggle:'➕ Bergabung',
+    hint:'💡 Petunjuk',
+    hintOff:'💡 Petunjuk OFF',
+    sndOn:'🔊 Suara ON',
+    sndOff:'🔇 Suara OFF',
+    resetBtn:'🔄 Ulang',
+    playAgain:'🔄 Main lagi！',
+    popCells:'Kotak',
+    popJoin:'🔥 Bergabung tim ini！',
+    popClose:'✕ Tutup',
+    tapClose:'Ketuk untuk menutup',
+    battleReady:'⚔️ Medan perang siap！',
+    noSea:'🌊 Tidak bisa di laut！',
+    occupied:'⛔ Sudah ditempati！',
+    plantFlag:(nick,cn)=>`🏳️ ${nick} menancapkan bendera ${cn}！`,
+    letsGo:'Ayo mulai！',
+    holdsLine:(nick)=>`${nick} bertahan…`,
+    timeout:(cn)=>`⏩ ${cn} waktu habis！ Tim berikutnya`,
+    autoReset:'⏰ 5 menit tanpa aksi — Reset otomatis！',
+    resetDone:'🔄 Ulang！ Pertempuran baru！',
+    gameBegin:'⚔️ FLAG KINGDOM dimulai！ Langkah pertama！',
+    bigCapture:(nick,n)=>`⚡ ${nick} tangkapan massal！ ${n} kotak！`,
+    attack:(nick,n)=>`🔥 Serangan dahsyat ${nick}！ ${n} kotak！`,
+    capture3:(nick,n)=>`🎯 ${nick} merebut ${n} kotak！`,
+    capture1:(nick,n)=>`${nick} mengambil ${n} kotak！`,
+    cheerUp:(cn)=>`🎉 Gauge dukungan ${cn} naik！`,
+    midJoined:(nick,cn)=>`🔥 ${nick} bergabung ${cn}！`,
+    joined:(nick)=>`${nick} bergabung！`,
+    joinedMsg:(cn)=>`${cn} memasuki medan perang！`,
+    joinedTeam:(cn)=>`Bergabung tim ${cn}！`,
+    nowTurn:'▶ Giliran',
+    turnMsg:(cn,who,setup)=>`${cn} (${who}) — Siapapun bisa bermain！${setup?' — Batu pertama':''}`,
+    skipMsg:(n,cn,who)=>`⏱ ${n}d untuk ${cn} (${who}) atau lewati`,
+    errNeedName:'Masukkan namamu！',
+    errNeedCountry:'Pilih atau ketik negara',
+    errMax:'Maks. 8 negara',
+    errNeedNameMid:'Masukkan nama',
+    errNeedCountryMid:'Pilih negara',
+    errMaxMid:'Maks. 8 negara',
+    errMin:'Minimal 2 negara',
+    loadingFlags:'🏳️ Memuat bendera…',
+    mvpLabel:'👑 MVP',
+    mvpSub:(cn,n)=>`${cn} · ${n} kotak ditaklukkan！`,
+    gameOver:'🏆 GAME SELESAI！',
+    shareText:(nick,cn,n)=>`🏰 ${nick} (${cn}) menang FLAG KINGDOM！ ${n} kotak！ #FlagKingdom`,
+    shareX:'𝕏 Bagikan di X',
+    shareCopy:'📋 Salin',
+    copied:'Disalin！',
+    resetConfirm:'Ulang game？',
+    supportMsg:'☕ Seru kan？ Dukung kreatornya！',
+    secRemain:(n,cn,who)=>`⏱ ${n}d — ${cn} (${who}) main atau lewati`,
+  },
+  // ภาษาไทย
+  th:{
+    subtl:'✨ พิชิตโลกด้วยธงของคุณ！ ✨',
+    joinTitle:'⚔️ ลงทะเบียน (2–8 ประเทศ)',
+    lblName:'① ใส่ชื่อของคุณ',
+    lblCountry:'② เลือกประเทศของคุณ',
+    divOr:'── หรือพิมพ์ชื่อประเทศ ──',
+    nickPh:'เช่น ยูกะ, ทอม',
+    ctPh:'กรีซ, มาลี, ญี่ปุ่น…',
+    btnJoin:'เข้าร่วม！🔥',
+    btnStart:'🚀 เริ่มเกม！🏰',
+    selPh:'▼ เลือกประเทศ',
+    cheerTitle:'🎉 มาตรวัดการเชียร์',
+    midTitle:'⚔️ เข้าร่วมกลางเกม！',
+    midLblName:'ชื่อ',
+    midLblCountry:'เลือกประเทศ',
+    midNickPh:'ใส่ชื่อ',
+    midJoinBtn:'เข้าร่วมทีมนี้！🔥',
+    midToggle:'➕ เข้าร่วม',
+    hint:'💡 คำใบ้',
+    hintOff:'💡 คำใบ้ ปิด',
+    sndOn:'🔊 เสียง เปิด',
+    sndOff:'🔇 เสียง ปิด',
+    resetBtn:'🔄 รีเซ็ต',
+    playAgain:'🔄 เล่นอีกครั้ง！',
+    popCells:'ช่อง',
+    popJoin:'🔥 เข้าร่วมทีมนี้！',
+    popClose:'✕ ปิด',
+    tapClose:'แตะเพื่อปิด',
+    battleReady:'⚔️ สนามรบพร้อมแล้ว！',
+    noSea:'🌊 ไม่สามารถวางบนทะเลได้！',
+    occupied:'⛔ ถูกยึดครองแล้ว！',
+    plantFlag:(nick,cn)=>`🏳️ ${nick} ปักธง ${cn} แล้ว！`,
+    letsGo:'เริ่มเลย！',
+    holdsLine:(nick)=>`${nick} รักษาแนว…`,
+    timeout:(cn)=>`⏩ ${cn} หมดเวลา！ ทีมถัดไป`,
+    autoReset:'⏰ 5 นาทีไม่มีการกระทำ — รีเซ็ตอัตโนมัติ！',
+    resetDone:'🔄 รีเซ็ต！ การต่อสู้ใหม่！',
+    gameBegin:'⚔️ FLAG KINGDOM เริ่มต้น！ การเคลื่อนไหวแรก！',
+    bigCapture:(nick,n)=>`⚡ ${nick} ยึดครองจำนวนมาก！ ${n} ช่อง！`,
+    attack:(nick,n)=>`🔥 การโจมตีดุเดือดของ ${nick}！ ${n} ช่อง！`,
+    capture3:(nick,n)=>`🎯 ${nick} ยึด ${n} ช่อง！`,
+    capture1:(nick,n)=>`${nick} ยึด ${n} ช่อง！`,
+    cheerUp:(cn)=>`🎉 มาตรวัดเชียร์ ${cn} เพิ่มขึ้น！`,
+    midJoined:(nick,cn)=>`🔥 ${nick} เข้าร่วม ${cn}！`,
+    joined:(nick)=>`${nick} เข้าร่วม！`,
+    joinedMsg:(cn)=>`${cn} เข้าสู่สนามรบ！`,
+    joinedTeam:(cn)=>`เข้าร่วมทีม ${cn}！`,
+    nowTurn:'▶ ตอนนี้',
+    turnMsg:(cn,who,setup)=>`${cn} (${who}) — ใครก็เล่นได้！${setup?' — ชิ้นแรก':''}`,
+    skipMsg:(n,cn,who)=>`⏱ ${n}วิ สำหรับ ${cn} (${who}) หรือข้าม`,
+    errNeedName:'ใส่ชื่อของคุณ！',
+    errNeedCountry:'เลือกหรือพิมพ์ประเทศ',
+    errMax:'สูงสุด 8 ประเทศ',
+    errNeedNameMid:'ใส่ชื่อ',
+    errNeedCountryMid:'เลือกประเทศ',
+    errMaxMid:'สูงสุด 8 ประเทศ',
+    errMin:'ต้องการ 2 ประเทศขึ้นไป',
+    loadingFlags:'🏳️ กำลังโหลดธง…',
+    mvpLabel:'👑 MVP',
+    mvpSub:(cn,n)=>`${cn} · ${n} ช่องถูกพิชิต！`,
+    gameOver:'🏆 เกมจบแล้ว！',
+    shareText:(nick,cn,n)=>`🏰 ${nick} (${cn}) ชนะ FLAG KINGDOM！ ${n} ช่อง！ #FlagKingdom`,
+    shareX:'𝕏 แชร์บน X',
+    shareCopy:'📋 คัดลอก',
+    copied:'คัดลอกแล้ว！',
+    resetConfirm:'รีเซ็ตเกม？',
+    supportMsg:'☕ สนุกไหม？ สนับสนุนผู้สร้าง！',
+    secRemain:(n,cn,who)=>`⏱ ${n}วิ — ${cn} (${who}) เล่นหรือข้าม`,
+  },
+};
+
+// 言語コードマッピング（国コード→言語コード）
+const COUNTRY_LANG = {
+  jp:'ja', us:'en', gb:'en', au:'en', ca:'en', nz:'en', ie:'en',
+  fr:'fr', be:'fr', ch:'fr', mc:'fr', sn:'fr', ci:'fr', ml:'fr', bf:'fr',
+  de:'de', at:'de', ch_de:'de',
+  es:'es', mx:'es', ar:'es', cl:'es', co:'es', pe:'es', ve:'es', cu:'es',
+  br:'pt', pt:'pt', ao:'pt', mz:'pt',
+  cn:'zh', tw:'zh', hk:'zh', sg:'zh',
+  kr:'ko', kp:'ko',
+  in:'hi', np:'hi',
+  sa:'ar', ae:'ar', iq:'ar', sy:'ar', jo:'ar', lb:'ar', eg:'ar', ma:'ar', dz:'ar', tn:'ar', ly:'ar',
+  ru:'ru', by:'ru', kz:'ru',
+  tr:'tr', az:'tr',
+  id:'id', my:'id',
+  th:'th',
+  vn:'en', ph:'en', mm:'en', kh:'en', la:'en',
+  pl:'en', ua:'en', gr:'en', hu:'en', cz:'en', ro:'en', bg:'en',
+  se:'en', no:'en', dk:'en', fi:'en', nl:'en',
+  it:'en', lk:'en', pk:'en', bd:'en', ir:'en', mn:'en',
+  za:'en', ng:'en', ke:'en', et:'en', gh:'en', tz:'en',
+  il:'en', qa:'en', kw:'en', mn:'en', la:'en',
+};
+
+// 国の自国語名
+const NATIVE_NAMES = {
+  jp:'日本', us:'United States', cn:'中国', ru:'Россия', gb:'United Kingdom',
+  fr:'France', de:'Deutschland', it:'Italia', es:'España', kr:'한국',
+  in:'भारत', br:'Brasil', ca:'Canada', au:'Australia', mx:'México',
+  ar:'Argentina', tr:'Türkiye', th:'ไทย', id:'Indonesia', vn:'Việt Nam',
+  ph:'Philippines', my:'Malaysia', sg:'Singapore', tw:'台灣', nl:'Nederland',
+  be:'België', ch:'Schweiz', at:'Österreich', se:'Sverige', no:'Norge',
+  dk:'Danmark', fi:'Suomi', pl:'Polska', ua:'Україна', gr:'Ελλάδα',
+  pt:'Portugal', hu:'Magyarország', cz:'Česko', ro:'România', ie:'Ireland',
+  za:'South Africa', eg:'مصر', ng:'Nigeria', ke:'Kenya', et:'Ethiopia',
+  gh:'Ghana', ml:'Mali', ma:'المغرب', sa:'السعودية', ae:'الإمارات',
+  ir:'ایران', pk:'Pakistan', bd:'বাংলাদেশ', cl:'Chile', co:'Colombia',
+  pe:'Perú', ve:'Venezuela', nz:'New Zealand', kp:'조선', mm:'မြန်မာ',
+  kh:'កម្ពុជា', qa:'قطر', cu:'Cuba', mn:'Монгол', iq:'العراق',
+  la:'ລາວ', lk:'ශ්‍රී ලංකා', np:'नेपाल', tz:'Tanzania', il:'ישראל',
+  hk:'香港',
+};
+
+// 現在の言語
+let currentLang = 'en';
+
+// 言語辞書取得（フォールバック: en）
+function T(key, ...args) {
+  const d = LANG_DICT[currentLang] || LANG_DICT['en'];
+  const v = d[key] !== undefined ? d[key] : (LANG_DICT['en'][key] || key);
+  if (typeof v === 'function') return v(...args);
+  return v;
+}
+
+// UI全体を現在の言語で更新
+function applyLang() {
+  const d = LANG_DICT[currentLang] || LANG_DICT['en'];
+  const se = (id, txt) => { const el=document.getElementById(id); if(el)el.textContent=txt; };
+  const si = (id, html) => { const el=document.getElementById(id); if(el)el.innerHTML=html; };
+  const sp = (id, txt) => { const el=document.getElementById(id); if(el)el.placeholder=txt; };
+
+  si('ttlSub', d.subtl);
+  se('joinTitle', d.joinTitle);
+  se('lblName', d.lblName);
+  se('lblCountry', d.lblCountry);
+  se('divOrText', d.divOr);
+  sp('nickIn', d.nickPh);
+  sp('ctText', d.ctPh);
+  document.getElementById('btnJoin').textContent = d.btnJoin;
+  document.getElementById('startBtn').textContent = d.btnStart;
+  const sp0 = document.getElementById('selPlaceholder');
+  if(sp0) sp0.textContent = d.selPh;
+  const msp = document.getElementById('midSelPlaceholder');
+  if(msp) msp.textContent = d.selPh;
+  se('cheerTitle', d.cheerTitle);
+  se('midTitle', d.midTitle);
+  se('midLblName', d.midLblName);
+  se('midLblCountry', d.midLblCountry);
+  sp('midNick', d.midNickPh);
+  const mjb = document.getElementById('midJoinBtn');
+  if(mjb) mjb.textContent = d.midJoinBtn;
+  const mtb = document.getElementById('midToggleBtn');
+  if(mtb) mtb.textContent = d.midToggle;
+  const hb = document.getElementById('hintBtn');
+  if(hb) hb.textContent = hints ? d.hintOff : d.hint;
+  const sb2 = document.getElementById('sndBtn');
+  if(sb2) sb2.textContent = sndOn ? d.sndOn : d.sndOff;
+  const rb = document.getElementById('resetBtn');
+  if(rb) rb.textContent = d.resetBtn;
+  const pab = document.getElementById('playAgainBtn');
+  if(pab) pab.textContent = d.playAgain;
+  se('popCellsLbl', d.popCells);
+  const pjb = document.getElementById('popJoinBtn');
+  if(pjb) pjb.textContent = d.popJoin;
+  const pcb = document.getElementById('popCloseBtn');
+  if(pcb) pcb.textContent = d.popClose;
+  se('etapTxt', d.tapClose);
+}
+
+// 国選択時の言語切り替え
+function onCountrySelect(code) {
+  if (!code) return;
+  const lang = COUNTRY_LANG[code] || 'en';
+  currentLang = lang;
+  applyLang();
+}
+
+// =============================================
+// 地図データ
+// =============================================
+const COLS=64,ROWS=28;
+const MAPD=["0000000000000000000000000000000000000000000000000000000000000000","0000000000110000000010000000000000000000000000000000000000000000","1101111111100010000010000111111111111111111110000000000000000000","1101111111100010101111000111111111111111111110000000000000000000","0111111111100000101111000111111111111100000000010000000000000000","0111111111100000001111000111111111111100000000011000000000000000","0111111111100000001111111111111111111111111110101000000000000000","0000111100000000001111111111111111111111111110101000000000000000","0000111100000000001111111010000011111011111110001000000000000010","0000011111000000001111111011000011111011111110001000000000000010","0000011111000000001111100101000011111000000110001100000000000000","0000011110000000001111100100000000010000000111100000000000000000","0000011110000000001111100100000000010011000100110010000000000000","0000011110000000000111100000000000000011000000010010000000000000","0000011100000000000111100000000000000000000000000000000000000000","0000011100000000000111000000000000000000000000000000000000000000","0000010000000000000111000000000000000000000000000000000000000000","0000010000000000000010000000000000000000000000000000000000000000","0000000000000000000000000000000000000000000000000011111100000000","0000000000000000000000000000000000000000000000000011111100000000","0000000000000000000000000000000000000000000000000001110001000000","0000000000000000000000000000000000000000000000000000000001000000","0000000000000000000000000000000000000000000000000000000001100000","0000000000000000000000000000000000000000000000000000000000000000","0000000000000000000000000000000000000000000000000000000000000000","0000000000000000000000000000000000000000000000000000000000000000","0000000000000000000000000000000000000000000000000000000000000000","0000000000000000000000000000000000000000000000000000000000000000"];
+const ISL=[];
+const GR=[];
+for(let r=0;r<ROWS;r++){GR.push([]);for(let c=0;c<COLS;c++)GR[r].push(parseInt(MAPD[r][c]));}
+ISL.forEach(([r,c])=>{if(r<ROWS&&c<COLS)GR[r][c]=1;});
+const LTOTAL=GR.flat().filter(v=>v===1).length;
+
+// =============================================
+// 大陸システム
+// =============================================
+function getCont(r,c){
+  // 64x28 世界地図用大陸判定
+  if(c<=12&&r<=9) return'NA';   // 北アメリカ
+  if(c<=11&&r>=9) return'SA';   // 南アメリカ
+  if(c>=49&&r>=17) return'AU';  // オーストラリア
+  if(c>=45&&r<=17) return'AS';  // 東アジア・東南アジア
+  if(c>=13&&c<=22&&r<=8) return'EU'; // ヨーロッパ
+  if(c>=17&&c<=26&&r>=7) return'AF'; // アフリカ
+  if(c>=23) return'AS';         // アジア全般
+  if(c>=13) return'EU';
+  return'NA';
+}
+const CONT_BONUS={'NA':15,'SA':10,'EU':15,'AF':10,'AS':12,'AU':20};
+const CONT_NAME={'NA':'🌎 North America','SA':'🌎 South America','EU':'🌍 Europe','AF':'🌍 Africa','AS':'🌏 Asia','AU':'🌏 Australia'};
+const CONT_COL={'NA':'#4466ff','SA':'#44aa44','EU':'#ff8800','AF':'#cc8800','AS':'#cc4444','AU':'#8844cc'};
+const CONT_BG={'NA':'#1122aa','SA':'#115511','EU':'#884400','AF':'#664400','AS':'#661111','AU':'#441166'};
+
+// 大陸別セル数カウント
+function getContinentCells(){
+  const cc={NA:0,SA:0,EU:0,AF:0,AS:0,AU:0};
+  for(let r=0;r<ROWS;r++)for(let c=0;c<COLS;c++){
+    if(isL(r,c))cc[getCont(r,c)]++;
+  }
+  return cc;
+}
+
+// プレイヤーの大陸別セル数
+function getPlayerContCells(pid){
+  const cc={NA:0,SA:0,EU:0,AF:0,AS:0,AU:0};
+  for(let r=0;r<ROWS;r++)for(let c=0;c<COLS;c++){
+    if(board[r][c]===pid)cc[getCont(r,c)]++;
+  }
+  return cc;
+}
+
+// 大陸制覇チェック（全セルを占領）
+function getConqContinents(pid){
+  const total=getContinentCells();
+  const player=getPlayerContCells(pid);
+  const conquered=[];
+  for(const k of Object.keys(total)){
+    if(total[k]>0&&player[k]>=total[k])conquered.push(k);
+  }
+  return conquered;
+}
+
+// ボーナス付きスコア計算
+function getBonusScore(pid){
+  const sc=getScores();
+  const base=sc[pid]||0;
+  const conquered=getConqContinents(pid);
+  let bonus=0;
+  conquered.forEach(c=>bonus+=Math.floor(base*(CONT_BONUS[c]/100)));
+  return{base,bonus,total:base+bonus,conquered};
+}
+
+// =============================================
+// ピンチ通知システム
+// =============================================
+function checkPinch(){
+  if(!gPs||!board)return;
+  const sc=getScores();
+  const total=LTOTAL;
+  gPs.forEach(p=>{
+    const myScore=sc[p.id]||0;
+    const ratio=myScore/total;
+    // 全体の5%以下でピンチ警告
+    if(ratio<0.05&&ratio>0&&!lastPinchCheck[p.id]){
+      lastPinchCheck[p.id]=true;
+      setTimeout(()=>{
+        setLive(`🚨 ${p.name} PINCH! Support needed! / ピンチ！応援が必要！`);
+      },500);
+    } else if(ratio>=0.05){
+      lastPinchCheck[p.id]=false;
+    }
+  });
+}
+
+const DIR=[[-1,0],[1,0],[0,-1],[0,1],[-1,-1],[-1,1],[1,-1],[1,1]];
+
+// =============================================
+// 国データ（全リスト保持）
+// =============================================
+const NS=[
+  {c:'jp',n:'日本',k:['日本','にほん','japan','jp']},
+  {c:'us',n:'アメリカ',k:['アメリカ','あめりか','usa','us','america']},
+  {c:'cn',n:'中国',k:['中国','ちゅうごく','china','cn']},
+  {c:'ru',n:'ロシア',k:['ロシア','ろしあ','russia','ru']},
+  {c:'gb',n:'イギリス',k:['イギリス','いぎりす','uk','gb','england']},
+  {c:'fr',n:'フランス',k:['フランス','ふらんす','france','fr']},
+  {c:'de',n:'ドイツ',k:['ドイツ','どいつ','germany','de']},
+  {c:'it',n:'イタリア',k:['イタリア','いたりあ','italy','it']},
+  {c:'es',n:'スペイン',k:['スペイン','すぺいん','spain','es']},
+  {c:'kr',n:'韓国',k:['韓国','かんこく','korea','kr']},
+  {c:'in',n:'インド',k:['インド','いんど','india','in']},
+  {c:'br',n:'ブラジル',k:['ブラジル','ぶらじる','brazil','br']},
+  {c:'ca',n:'カナダ',k:['カナダ','かなだ','canada','ca']},
+  {c:'au',n:'オーストラリア',k:['オーストラリア','おーすとらりあ','australia','au']},
+  {c:'mx',n:'メキシコ',k:['メキシコ','めきしこ','mexico','mx']},
+  {c:'ar',n:'アルゼンチン',k:['アルゼンチン','あるぜんちん','argentina','ar']},
+  {c:'tr',n:'トルコ',k:['トルコ','とるこ','turkey','tr']},
+  {c:'th',n:'タイ',k:['タイ','たい','thailand','th']},
+  {c:'id',n:'インドネシア',k:['インドネシア','いんどねしあ','indonesia','id']},
+  {c:'vn',n:'ベトナム',k:['ベトナム','べとなむ','vietnam','vn']},
+  {c:'ph',n:'フィリピン',k:['フィリピン','ふぃりぴん','philippines','ph']},
+  {c:'my',n:'マレーシア',k:['マレーシア','まれーしあ','malaysia','my']},
+  {c:'sg',n:'シンガポール',k:['シンガポール','しんがぽーる','singapore','sg']},
+  {c:'tw',n:'台湾',k:['台湾','たいわん','taiwan','tw']},
+  {c:'nl',n:'オランダ',k:['オランダ','おらんだ','netherlands','nl']},
+  {c:'be',n:'ベルギー',k:['ベルギー','べるぎー','belgium','be']},
+  {c:'ch',n:'スイス',k:['スイス','すいす','switzerland','ch']},
+  {c:'at',n:'オーストリア',k:['オーストリア','おーすとりあ','austria','at']},
+  {c:'se',n:'スウェーデン',k:['スウェーデン','すうぇーでん','sweden','se']},
+  {c:'no',n:'ノルウェー',k:['ノルウェー','のるうぇー','norway','no']},
+  {c:'dk',n:'デンマーク',k:['デンマーク','でんまーく','denmark','dk']},
+  {c:'fi',n:'フィンランド',k:['フィンランド','ふぃんらんど','finland','fi']},
+  {c:'pl',n:'ポーランド',k:['ポーランド','ぽーらんど','poland','pl']},
+  {c:'ua',n:'ウクライナ',k:['ウクライナ','うくらいな','ukraine','ua']},
+  {c:'gr',n:'ギリシャ',k:['ギリシャ','ぎりしゃ','greece','gr']},
+  {c:'pt',n:'ポルトガル',k:['ポルトガル','ぽるとがる','portugal','pt']},
+  {c:'hu',n:'ハンガリー',k:['ハンガリー','はんがりー','hungary','hu']},
+  {c:'cz',n:'チェコ',k:['チェコ','ちぇこ','czech','cz']},
+  {c:'ro',n:'ルーマニア',k:['ルーマニア','るーまにあ','romania','ro']},
+  {c:'ie',n:'アイルランド',k:['アイルランド','あいるらんど','ireland','ie']},
+  {c:'za',n:'南アフリカ',k:['南アフリカ','みなみあふりか','southafrica','za']},
+  {c:'eg',n:'エジプト',k:['エジプト','えじぷと','egypt','eg']},
+  {c:'ng',n:'ナイジェリア',k:['ナイジェリア','ないじぇりあ','nigeria','ng']},
+  {c:'ke',n:'ケニア',k:['ケニア','けにあ','kenya','ke']},
+  {c:'et',n:'エチオピア',k:['エチオピア','えちおぴあ','ethiopia','et']},
+  {c:'gh',n:'ガーナ',k:['ガーナ','がーな','ghana','gh']},
+  {c:'ml',n:'マリ',k:['マリ','まり','mali','mari','ml']},
+  {c:'ma',n:'モロッコ',k:['モロッコ','もろっこ','morocco','ma']},
+  {c:'sa',n:'サウジアラビア',k:['サウジアラビア','さうじあらびあ','saudiarabia','sa']},
+  {c:'ae',n:'UAE',k:['UAE','うえー','uae','ae','アラブ','あらぶ']},
+  {c:'ir',n:'イラン',k:['イラン','いらん','iran','ir']},
+  {c:'pk',n:'パキスタン',k:['パキスタン','ぱきすたん','pakistan','pk']},
+  {c:'bd',n:'バングラデシュ',k:['バングラデシュ','ばんぐらでしゅ','bangladesh','bd']},
+  {c:'cl',n:'チリ',k:['チリ','ちり','chile','cl']},
+  {c:'co',n:'コロンビア',k:['コロンビア','ころんびあ','colombia','co']},
+  {c:'pe',n:'ペルー',k:['ペルー','ぺるー','peru','pe']},
+  {c:'ve',n:'ベネズエラ',k:['ベネズエラ','べねずえら','venezuela','ve']},
+  {c:'nz',n:'ニュージーランド',k:['ニュージーランド','にゅーじーらんど','newzealand','nz']},
+  {c:'kp',n:'北朝鮮',k:['北朝鮮','きたちょうせん','northkorea','kp']},
+  {c:'mm',n:'ミャンマー',k:['ミャンマー','みゃんまー','myanmar','mm']},
+  {c:'kh',n:'カンボジア',k:['カンボジア','かんぼじあ','cambodia','kh']},
+  {c:'qa',n:'カタール',k:['カタール','かたーる','qatar','qa']},
+  {c:'cu',n:'キューバ',k:['キューバ','きゅーば','cuba','cu']},
+  {c:'mn',n:'モンゴル',k:['モンゴル','もんごる','mongolia','mn']},
+  {c:'iq',n:'イラク',k:['イラク','いらく','iraq','iq']},
+  {c:'la',n:'ラオス',k:['ラオス','らおす','laos','la']},
+  {c:'lk',n:'スリランカ',k:['スリランカ','すりらんか','srilanka','lk']},
+  {c:'np',n:'ネパール',k:['ネパール','ねぱーる','nepal','np']},
+  {c:'tz',n:'タンザニア',k:['タンザニア','たんざにあ','tanzania','tz']},
+  {c:'il',n:'イスラエル',k:['イスラエル','いすらえる','israel','il']},
+  {c:'hk',n:'香港',k:['香港','ほんこん','hongkong','hk']},
+];
+
+const PAL=[
+  {bg:'#ff4444',bo:'#ff8888',fi:'#cc2222'},
+  {bg:'#4488ff',bo:'#88bbff',fi:'#2255cc'},
+  {bg:'#44cc44',bo:'#88ee88',fi:'#229922'},
+  {bg:'#ffaa00',bo:'#ffcc55',fi:'#cc8800'},
+  {bg:'#aa44ff',bo:'#cc88ff',fi:'#7722cc'},
+  {bg:'#00ccaa',bo:'#55eedd',fi:'#009977'},
+  {bg:'#ff6600',bo:'#ff9944',fi:'#cc4400'},
+  {bg:'#ff44aa',bo:'#ff88cc',fi:'#cc2277'},
+];
+
+function fUrl(c){return`https://flagcdn.com/w40/${c}.png`;}
+function h2k(s){return s.replace(/[\u3041-\u3096]/g,c=>String.fromCharCode(c.charCodeAt(0)+0x60));}
+function findN(q){
+  q=q.trim().replace(/\s/g,'');if(!q)return null;
+  const ql=q.toLowerCase();const qk=h2k(q).toLowerCase();
+  return NS.find(x=>x.k.some(k=>{const kl=k.toLowerCase();return kl===ql||kl===qk||h2k(k).toLowerCase()===ql;}))||null;
+}
+function findC(c){return NS.find(x=>x.c===c)||null;}
+
+// コンボボックス構築（自国語名で表示）
+function buildSelects(){
+  const sorted=[...NS].sort((a,b)=>{
+    const na=NATIVE_NAMES[a.c]||a.n;
+    const nb=NATIVE_NAMES[b.c]||b.n;
+    return na.localeCompare(nb);
+  });
+  ['ctSelect','midSel'].forEach(id=>{
+    const sel=document.getElementById(id);
+    if(!sel)return;
+    while(sel.options.length>1)sel.remove(1);
+    sorted.forEach(x=>{
+      const native=NATIVE_NAMES[x.c]||x.n;
+      const o=new Option(`${native} (${x.n})`,x.c);
+      sel.add(o);
+    });
+  });
+}
+if(document.readyState==='loading'){
+  document.addEventListener('DOMContentLoaded',buildSelects);
+} else {
+  buildSelects();
+}
+
+// 画像キャッシュ
+const IP={},IR={};
+function loadImg(c){
+  if(!IP[c]){
+    IP[c]=new Promise(res=>{
+      const i=new Image();i.crossOrigin='anonymous';
+      i.onload=()=>{IR[c]=i;res(i);};i.onerror=()=>res(null);
+      i.src=fUrl(c);setTimeout(()=>res(null),6000);
+    });
+  }
+  return IP[c];
+}
+function gImg(c){return IR[c]||null;}
+async function preloadAll(codes){await Promise.all(codes.map(async c=>{const i=await loadImg(c);if(i)IR[c]=i;}));}
+function fTag(c,w,h){
+  const i=gImg(c);
+  return`<img src="${i?i.src:fUrl(c)}" width="${w}" height="${h}" style="border-radius:2px;object-fit:cover;border:1px solid rgba(255,255,255,0.18);" crossorigin="anonymous">`;
+}
+
+// 参加者
+let players=[];
+function doAdd(){
+  const nick=document.getElementById('nickIn').value.trim();
+  const sel=document.getElementById('ctSelect');
+  const selCode=sel.value;
+  const txt=document.getElementById('ctText').value.trim();
+  const err=document.getElementById('errMsg');
+  if(!nick){err.textContent=T('errNeedName');return;}
+  let nation=selCode?findC(selCode):txt?findN(txt):null;
+  if(!nation){err.textContent=T('errNeedCountry');return;}
+  if(players.length>=8&&!players.find(p=>p.id===nation.c)){err.textContent=T('errMax');return;}
+  err.textContent='';
+  const ex=players.find(p=>p.id===nation.c);
+  if(ex){ex.nicks.push(nick);}
+  else{players.push({id:nation.c,code:nation.c,name:nation.n,nicks:[nick],col:PAL[players.length%8]});}
+  document.getElementById('nickIn').value='';sel.value='';
+  document.getElementById('ctText').value='';
+  document.getElementById('startBtn').disabled=(players.length<2);
+  loadImg(nation.c).then(i=>{
+    if(i)IR[nation.c]=i;renderChips();
+    const msg=ex?T('joinedTeam',nation.n):T('joinedMsg',nation.n);
+    showEntry(nation.c,nick,nation.n,msg);
+  });
+  renderChips();
+}
+function removeP(id){
+  players=players.filter(p=>p.id!==id);
+  players.forEach((p,i)=>p.col=PAL[i%8]);
+  renderChips();
+  document.getElementById('startBtn').disabled=(players.length<2);
+}
+function renderChips(){
+  document.getElementById('chips').innerHTML=players.map(p=>`
+    <div class="chip" style="background:${p.col.bg}33;border-color:${p.col.bo};">
+      ${fTag(p.code,22,14)}
+      <span style="color:#eee;">${p.name}</span>
+      <span style="color:${p.col.bo};font-size:10px;"> ${p.nicks.join('・')}</span>
+      <span style="cursor:pointer;color:#888;margin-left:3px;font-size:15px;line-height:1;" onclick="removeP('${p.id}')">×</span>
+    </div>`).join('');
+}
+document.getElementById('nickIn').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();document.getElementById('ctSelect').focus();}});
+document.getElementById('ctText').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();doAdd();}});
+
+// 参戦演出
+let entTO=null;
+function showEntry(code,nick,cn,msg){
+  const i=gImg(code);
+  document.getElementById('entryImg').src=i?i.src:fUrl(code);
+  document.getElementById('entryName').textContent=T('joined',nick);
+  document.getElementById('entrySub').textContent=msg;
+  document.getElementById('entryOv').classList.add('show');
+  playSnd('entry');
+  if(entTO)clearTimeout(entTO);
+  entTO=setTimeout(()=>document.getElementById('entryOv').classList.remove('show'),2500);
+}
+
+// サウンド
+let AC=null,sndOn=true;
+function gAC(){if(!AC){try{AC=new(window.AudioContext||window.webkitAudioContext)();}catch(e){}}return AC;}
+function note(f,t,v=0.12,d=0.7){
+  try{
+    const c=gAC();if(!c)return;if(c.state==='suspended')c.resume();
+    const p=(fr,vo,du)=>{const o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.value=fr;o.connect(g);g.connect(c.destination);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vo,t+0.004);g.gain.exponentialRampToValueAtTime(vo*0.3,t+0.03);g.gain.exponentialRampToValueAtTime(0.0001,t+du);o.start(t);o.stop(t+du+0.02);};
+    p(f,v,d);p(f*2.756,v*0.4,d*0.3);p(f*5.4,v*0.12,0.06);
+  }catch(e){}
+}
+const SC=[[1046.5,1174.66,1318.51,1396.91,1567.98,1760,1975.53,2093],[783.99,880,987.77,1046.5,1174.66,1318.51,1479.98,1567.98],[880,987.77,1108.73,1174.66,1318.51,1479.98,1661.22,1760],[698.46,783.99,880,932.33,1046.5,1174.66,1318.51,1396.91],[987.77,1108.73,1244.51,1318.51,1479.98,1661.22,1864.65,1975.53],[932.33,1046.5,1174.66,1244.51,1396.91,1567.98,1760,1864.65],[830.61,932.33,1046.5,1108.73,1244.51,1396.91,1567.98,1661.22],[739.99,830.61,932.33,987.77,1108.73,1244.51,1396.91,1479.98]];
+function playSnd(type,pi=0,fi=0,tot=1){
+  if(!sndOn)return;
+  try{
+    const c=gAC();if(!c)return;if(c.state==='suspended')c.resume();const t=c.currentTime;
+    if(type==='place'){SC[pi%8].forEach((f,i)=>note(f,t+i*0.05,0.11,0.75));}
+    else if(type==='flip'){const s=SC[pi%8];const si=Math.round(fi/Math.max(tot-1,1)*(s.length-1));note(s[Math.min(si,s.length-1)],t,0.08+0.04*(fi/Math.max(tot-1,1)),0.5);}
+    else if(type==='result'){[1046.5,1174.66,1318.51,1396.91,1567.98,1760,1975.53,2093,2349.32].forEach((f,i)=>note(f,t+i*0.065,0.14,1.1));}
+    else if(type==='entry'){[523.25,659.25,783.99,1046.5].forEach((f,i)=>setTimeout(()=>{const c2=gAC();if(c2)note(f,c2.currentTime,0.18,0.4);},i*80));}
+    else if(type==='cheer'){note(880,t,0.12,0.25);note(1100,t+0.08,0.1,0.2);}
+  }catch(e){}
+}
+function toggleSnd(){
+  sndOn=!sndOn;
+  const b=document.getElementById('sndBtn');
+  if(b)b.textContent=sndOn?T('sndOn'):T('sndOff');
+}
+
+// ゲーム変数
+let board=null,turnIdx=0,hints=false,gameOver=false,animating=false;
+let gPs=[],cv=null,cx=null,CW=0,CH=0;
+let lastMove=0,gTmr=null,skipTmr=null,skipSec=60,cheerData={},popCode=null,lastPinchCheck={};
+const RESET_MS=5*60*1000;
+
+function isL(r,c){return r>=0&&r<ROWS&&c>=0&&c<COLS&&GR[r][c]===1;}
+function isCo(r,c){return DIR.some(([dr,dc])=>{const nr=r+dr,nc=c+dc;return nr>=0&&nr<ROWS&&nc>=0&&nc<COLS&&GR[nr][nc]===0;});}
+function getFlips(r,c,id){
+  if(!isL(r,c)||board[r][c])return[];const fl=[];
+  for(const[dr,dc]of DIR){let tr=r+dr,tc=c+dc,ln=[];while(isL(tr,tc)){const t=board[tr][tc];if(!t)break;if(t===id){if(ln.length)fl.push(...ln);break;}ln.push([tr,tc]);tr+=dr;tc+=dc;}}
+  return fl;
+}
+function isSetup(){return turnIdx<gPs.length;}
+function curTeam(){return gPs[turnIdx%gPs.length];}
+function rnd(a){return a[Math.floor(Math.random()*a.length)];}
+
+// ターンに合わせて言語切り替え
+function switchLangForTurn(){
+  const cur=curTeam();if(!cur)return;
+  const lang=COUNTRY_LANG[cur.code]||'en';
+  currentLang=lang;
+  applyLang();
+}
+
+function startSkip(){
+  stopSkip();skipSec=60;updSkipUI();
+  skipTmr=setInterval(()=>{skipSec--;updSkipUI();if(skipSec<=0){stopSkip();doSkip();}},1000);
+}
+function stopSkip(){if(skipTmr){clearInterval(skipTmr);skipTmr=null;}}
+function updSkipUI(){
+  const f=document.getElementById('tfill');const info=document.getElementById('tinfo');
+  if(!f||!info||gameOver)return;
+  f.style.width=(skipSec/60*100)+'%';
+  f.style.background=skipSec>30?'#44cc44':skipSec>10?'#ff9900':'#ff4444';
+  const cur=curTeam();if(!cur)return;
+  const col=skipSec>30?'#44cc44':skipSec>10?'#ff9900':'#ff4444';
+  const who=cur.nicks.join('・');
+  info.innerHTML=`<span style="color:${col};">⏱ ${T('secRemain',skipSec,cur.name,who)}</span>`;
+}
+function doSkip(){
+  const cur=curTeam();
+  setLive(T('timeout',cur?cur.name:''));
+  turnIdx++;switchLangForTurn();updBanner();updBorder();startSkip();lastMove=Date.now();
+}
+function startGlobal(){
+  lastMove=Date.now();if(gTmr)clearInterval(gTmr);
+  gTmr=setInterval(()=>{if(gameOver){clearInterval(gTmr);return;}if(Date.now()-lastMove>RESET_MS){clearInterval(gTmr);autoReset();}},5000);
+}
+function autoReset(){
+  setLive(T('autoReset'));
+  setTimeout(()=>{
+    board=Array.from({length:ROWS},()=>Array(COLS).fill(null));
+    turnIdx=0;gameOver=false;animating=false;
+    initCheer();drawMap();updSB();updBanner();updBorder();renderCheer();
+    setLive(T('resetDone'));startGlobal();startSkip();
+  },2000);
+}
+
+function initCheer(){cheerData={};lastPinchCheck={};gPs.forEach(p=>{cheerData[p.id]=20+Math.floor(Math.random()*25);});}
+function addCheer(id){
+  cheerData[id]=Math.min(100,(cheerData[id]||0)+10);
+  renderCheer();playSnd('cheer');
+  const p=gPs.find(x=>x.id===id);
+  if(p)setLive(T('cheerUp',p.name));
+}
+function renderCheer(){
+  if(!gPs.length)return;
+  document.getElementById('cheerEl').innerHTML=gPs.map(p=>{
+    const ns=p.nicks.slice(0,2).join('・')+(p.nicks.length>2?` +${p.nicks.length-2}`:'');
+    return`<div class="crow">${fTag(p.code,18,12)}<div class="cname">${p.name}<br><span style="font-size:8px;color:#888;">${ns}</span></div><div class="cbg"><div class="cbar" style="width:${cheerData[p.id]||0}%;background:${p.col.bg};"></div></div><div class="cpct">${cheerData[p.id]||0}%</div><button class="cbtn" onclick="addCheer('${p.id}')">📣</button></div>`;
+  }).join('');
+}
+
+function drawMap(){
+  if(!cx||!board||!gPs.length)return;
+  cx.fillStyle='#1a3a6e';cx.fillRect(0,0,cv.width,cv.height);
+  const cur=curTeam();
+  for(let r=0;r<ROWS;r++){for(let c=0;c<COLS;c++){
+    const x=c*CW,y=r*CH;
+    if(!isL(r,c)){cx.fillStyle=r<3||r>18?'#122a5e':'#1a3a6e';cx.fillRect(x,y,CW,CH);continue;}
+    const ow=board[r][c];const tm=ow?gPs.find(p=>p.id===ow):null;
+    // 大陸ベースカラー
+    const cont=getCont(r,c);
+    const baseLand=tm?tm.col.fi:isCo(r,c)?'#d4c47a':CONT_BG[cont]||'#226622';
+    cx.fillStyle=baseLand;cx.fillRect(x,y,CW,CH);
+    if(!tm){cx.fillStyle='#4a9a4a';if((r*3+c*7)%5===0)cx.fillRect(x+1,y+1,1,2);if((r*5+c*3)%7===0)cx.fillRect(x+CW-2,y+2,1,2);}
+    if(hints&&!gameOver&&cur&&!ow&&getFlips(r,c,cur.id).length>0){cx.fillStyle='rgba(255,255,80,0.45)';cx.fillRect(x,y,CW,CH);}
+    if(tm){const img=gImg(tm.code);if(img&&img.naturalWidth>0){const fw=Math.max(8,Math.min(CW-2,18));const fh=Math.round(fw*0.67);const fx=x+Math.floor((CW-fw)/2);const fy=y+Math.floor((CH-fh)/2);cx.drawImage(img,fx,fy,fw,fh);cx.strokeStyle='rgba(255,255,255,0.28)';cx.lineWidth=0.5;cx.strokeRect(fx,fy,fw,fh);}else{cx.fillStyle=tm.col.bg;cx.fillRect(x+2,y+2,CW-4,CH-4);}}
+    cx.strokeStyle='rgba(0,0,0,0.12)';cx.lineWidth=0.5;cx.strokeRect(x,y,CW,CH);
+  }}
+}
+
+function getScores(){const s={};gPs.forEach(p=>s[p.id]=0);for(let r=0;r<ROWS;r++)for(let c=0;c<COLS;c++){if(board[r][c]&&s[board[r][c]]!==undefined)s[board[r][c]]++;}return s;}
+function updSB(){
+  const sc=getScores();const cur=gameOver?null:curTeam();
+  document.getElementById('sb').innerHTML=gPs.map(p=>{
+    const on=cur&&p.id===cur.id;
+    const ns=p.nicks.slice(0,2).join('・')+(p.nicks.length>2?` +${p.nicks.length-2}`:'');
+    // 大陸制覇バッジを追加
+    const conqC=on?'':getConqContinents(p.id).map(c=>`<span style="font-size:7px;padding:1px 3px;border-radius:2px;background:${CONT_COL[c]};color:#fff;">${c}</span>`).join('');
+    return`<div class="scard ${on?'on':''}"  style="background:${p.col.bg}22;border-color:${on?p.col.bg:'#2a3a5e'};" onclick="showPop('${p.id}')">${fTag(p.code,32,21)}<div class="ss" style="color:${p.col.bg};">${sc[p.id]}</div><div class="sn">${p.name}</div><div class="sk" style="color:${on?p.col.bg:'#777'};">${on?T('nowTurn'):ns}</div>${conqC?`<div style="margin-top:1px;">${conqC}</div>`:''}</div>`;
+  }).join('');
+}
+function updBanner(){
+  if(gameOver)return;const cur=curTeam();if(!cur)return;
+  const who=cur.nicks.slice(0,3).join('・')+(cur.nicks.length>3?` +${cur.nicks.length-3}`:'');
+  const b=document.getElementById('tbanner');
+  b.innerHTML=`${fTag(cur.code,28,19)}<div class="tt"><b style="color:${cur.col.bg};font-size:14px;">${cur.name}</b> ${T('turnMsg',cur.name,who,isSetup())}</div>`;
+  b.style.background=cur.col.bg+'22';b.style.borderColor=cur.col.bg;
+}
+function updBorder(){
+  if(gameOver)return;const cur=curTeam();if(!cur)return;
+  const w=document.getElementById('mapwrap');
+  w.style.borderColor=cur.col.bg;w.style.boxShadow=`0 0 0 2px ${cur.col.bg}44,0 0 12px ${cur.col.bg}55`;
+}
+function setLive(t){const el=document.getElementById('live');if(el)el.textContent=t;}
+function updLegend(){document.getElementById('legend').innerHTML=gPs.map(p=>`<div class="lchip" style="background:${p.col.bg}22;border-color:${p.col.bo};">${fTag(p.code,16,11)}<span style="color:#eee;">${p.name}</span></div>`).join('');}
+
+function showPop(id){
+  const p=gPs.find(x=>x.id===id);if(!p)return;popCode=id;
+  const sc=getScores();const img=gImg(p.code);
+  document.getElementById('popImg').src=img?img.src:fUrl(p.code);
+  document.getElementById('popTtl').textContent=p.name;
+  document.getElementById('popCnt').textContent=p.nicks.length+' '+T('popCells');
+  document.getElementById('popScore').textContent=sc[id];
+  document.getElementById('popCellsLbl').textContent=T('popCells');
+  document.getElementById('popJoinBtn').textContent=T('popJoin');
+  document.getElementById('popCloseBtn').textContent=T('popClose');
+  const cur=curTeam();
+  document.getElementById('popMembers').innerHTML=p.nicks.map((n,i)=>`<div class="mitem"><div class="mnum">${i+1}</div><div class="mname">${n}</div>${cur&&cur.id===id&&i===0?`<div class="mbadge">${T('nowTurn')}</div>`:''}</div>`).join('');
+  document.getElementById('popOv').classList.add('show');
+}
+function closePop(){document.getElementById('popOv').classList.remove('show');popCode=null;}
+function joinFromPop(){closePop();document.getElementById('midSec').style.display='block';}
+
+function handleTap(clientX,clientY){
+  if(gameOver||animating||!board||!gPs.length||!cv)return;
+  const rect=cv.getBoundingClientRect();
+  if(!rect.width||!rect.height)return;
+  const c=Math.floor((clientX-rect.left)*(cv.width/rect.width)/CW);
+  const r=Math.floor((clientY-rect.top)*(cv.height/rect.height)/CH);
+  if(r<0||r>=ROWS||c<0||c>=COLS)return;
+  if(!isL(r,c)){setLive(T('noSea'));return;}
+  if(board[r][c]){setLive(T('occupied'));return;}
+  const cur=curTeam();const pi=gPs.indexOf(cur);const nick=rnd(cur.nicks);
+  lastMove=Date.now();stopSkip();
+  try{const ac=gAC();if(ac&&ac.state==='suspended')ac.resume();}catch(e){}
+  if(isSetup()){
+    board[r][c]=cur.id;playSnd('place',pi);turnIdx++;
+    drawMap();updSB();updBanner();updBorder();
+    switchLangForTurn();
+    setLive(T('plantFlag',nick,cur.name)+(turnIdx>=gPs.length?' '+T('letsGo'):''));
+    startSkip();return;
+  }
+  const flips=getFlips(r,c,cur.id);board[r][c]=cur.id;playSnd('place',pi);drawMap();
+  if(!flips.length){
+    turnIdx++;updSB();updBanner();updBorder();
+    switchLangForTurn();
+    setLive(T('holdsLine',nick));startSkip();checkFull();return;
+  }
+  const tot=flips.length;const iv=Math.max(55,100-tot*3);animating=true;
+  const liveMsg=tot>=5?rnd([T('bigCapture',nick,tot),T('attack',nick,tot)]):tot>=3?T('capture3',nick,tot):T('capture1',nick,tot);
+  setLive(liveMsg);
+  flips.forEach(([fr,fc],i)=>{setTimeout(()=>{playSnd('flip',pi,i,tot);board[fr][fc]=cur.id;drawMap();updSB();},i*iv);});
+  setTimeout(()=>{
+    animating=false;turnIdx++;
+    updSB();updBanner();updBorder();
+    switchLangForTurn();
+    startSkip();checkFull();
+  },tot*iv+250);
+}
+
+const gcEl=document.getElementById('gc');
+gcEl.addEventListener('click',e=>{e.preventDefault();handleTap(e.clientX,e.clientY);});
+gcEl.addEventListener('touchend',function(e){e.preventDefault();if(e.changedTouches.length>0){const t=e.changedTouches[0];handleTap(t.clientX,t.clientY);}},{passive:false});
+
+function checkFull(){
+  let n=0;for(let r=0;r<ROWS;r++)for(let c=0;c<COLS;c++){if(isL(r,c)&&board[r][c])n++;}
+  checkPinch();
+  if(n>=LTOTAL){gameOver=true;stopSkip();if(gTmr)clearInterval(gTmr);setTimeout(()=>{playSnd('result');showResult();},600);}
+}
+function showResult(){
+  document.getElementById('gameSec').style.display='none';document.getElementById('resultSec').style.display='block';
+  const sc=getScores();
+  // ボーナススコア付きランキング
+  const rk=[...gPs].map(p=>{
+    const bs=getBonusScore(p.id);
+    return{...p,score:sc[p.id],bonusScore:bs.total,bonus:bs.bonus,conquered:bs.conquered};
+  }).sort((a,b)=>b.bonusScore-a.bonusScore);
+  const mx=rk[0].bonusScore||1;
+  const mvp=rk[0];const mvpN=rnd(mvp.nicks);
+  const md=['🥇','🥈','🥉','4th','5th','6th','7th','8th'];
+  window._sT=T('shareText',mvpN,mvp.name,mvp.bonusScore);
+  // 大陸制覇ボーナス表示
+  const bonusHTML=mvp.conquered.length>0?`<div style="margin-bottom:8px;font-size:11px;color:#f5a623;">🌍 Continent Bonus: ${mvp.conquered.map(c=>`${CONT_NAME[c]} +${CONT_BONUS[c]}%`).join(' | ')}</div>`:'';
+  // 大陸ランキング表示
+  const contCells=getContinentCells();
+  const contRank=Object.keys(contCells).sort((a,b)=>contCells[b]-contCells[a]);
+  // 国際ランキング用SNSテキスト
+  const rankStr=rk.map((p,i)=>`${md[i]} ${p.name}(${p.bonusScore})`).join(' ');
+  window._sT=`🏰 FLAG KINGDOM RESULTS: ${rankStr} #FlagKingdom #WorldWar`;
+
+  document.getElementById('resultEl').innerHTML=`
+    <div style="font-size:18px;font-weight:900;text-align:center;margin-bottom:8px;color:#f5a623;">${T('gameOver')}</div>
+    <div class="mvpband">
+      <div class="ml">${T('mvpLabel')}</div>
+      <div class="mn">${mvpN}</div>
+      <div class="ms">${T('mvpSub',mvp.name,mvp.bonusScore)}</div>
+      ${bonusHTML}
+    </div>
+    <div style="font-size:11px;color:#aaa;margin-bottom:8px;padding:6px 8px;background:rgba(255,255,255,0.05);border-radius:6px;">
+      🌍 <b style="color:#f5a623;">Continent Conquest Bonus</b>: NA+15% SA+10% EU+15% AF+10% AS+12% AU+20%
+    </div>
+    ${rk.map((p,i)=>{
+      const contBadges=p.conquered.map(c=>`<span style="font-size:8px;padding:1px 4px;border-radius:3px;background:${CONT_COL[c]};color:#fff;margin-left:2px;">${CONT_NAME[c].split(' ')[1]}</span>`).join('');
+      const bonusTxt=p.bonus>0?`<span style="font-size:9px;color:#44cc44;">+${p.bonus}🎯</span>`:'';
+      return`<div class="rrow" style="background:${p.col.bg}22;border:1.5px solid ${p.col.bo};">
+        <div class="rnum">${md[i]||i+1}</div>${fTag(p.code,30,20)}
+        <div class="rname" style="color:#eee;">${p.name}${contBadges}<br>
+          <span style="font-size:9px;color:#888;">${p.nicks.join('・')}</span>
+        </div>
+        <div class="rbg"><div class="rbar" style="width:${Math.round(p.bonusScore/mx*100)}%;background:${p.col.bg};"></div></div>
+        <div class="rscore" style="color:${p.col.bg};">${p.score}${bonusTxt}</div>
+      </div>`;
+    }).join('')}
+    <div style="margin-top:8px;padding:8px;background:rgba(255,255,255,0.05);border-radius:8px;">
+      <div style="font-size:11px;color:#f5a623;font-weight:700;margin-bottom:5px;">🌍 World Ranking / 世界ランキング</div>
+      ${rk.map((p,i)=>`<div style="display:flex;align-items:center;gap:6px;margin-bottom:3px;">
+        <span style="font-size:12px;width:22px;">${md[i]||i+1}</span>
+        ${fTag(p.code,20,13)}
+        <span style="font-size:11px;color:#eee;flex:1;">${p.name}</span>
+        <span style="font-size:11px;color:${p.col.bg};font-weight:700;">${p.bonusScore} pts</span>
+      </div>`).join('')}
+    </div>
+    <div class="sharerow">
+      <button class="sharex" onclick="window.open('https://twitter.com/intent/tweet?text='+encodeURIComponent(window._sT),'_blank')">${T('shareX')}</button>
+      <button class="sharec" onclick="doCopy()">${T('shareCopy')}</button>
+    </div>
+    <div style="margin-top:12px;padding:12px;background:rgba(245,166,35,0.1);border:1.5px solid #f5a623;border-radius:10px;text-align:center;">
+      <div style="font-size:13px;color:#f5a623;font-weight:800;margin-bottom:4px;">💰 ${T('supportMsg')}</div>
+      <div style="font-size:11px;color:#aaa;margin-bottom:8px;">投げ銭で応援 → あなたの国が強くなる！ / Support your country!</div>
+      <div style="display:flex;gap:8px;">
+        <button onclick="window.open('https://ofuse.me/YOUR_ID','_blank')" style="flex:1;padding:10px;border:none;border-radius:8px;background:#1DA1F2;color:#fff;font-size:13px;font-weight:700;cursor:pointer;">🎁 Ofuse</button>
+        <button onclick="window.open('https://www.buymeacoffee.com/YOUR_ID','_blank')" style="flex:1;padding:10px;border:none;border-radius:8px;background:#FFDD00;color:#000;font-size:13px;font-weight:700;cursor:pointer;">☕ Buy Me a Coffee</button>
+      </div>
+    </div>`;
+}
+function doCopy(){
+  if(navigator.clipboard){navigator.clipboard.writeText(window._sT||'').then(()=>alert(T('copied'))).catch(()=>alert(window._sT||''));}
+  else{alert(window._sT||'');}
+}
+
+async function startGame(){
+  if(players.length<2){document.getElementById('errMsg').textContent=T('errMin');return;}
+  gPs=[...players];
+  const btn=document.getElementById('startBtn');
+  btn.textContent=T('loadingFlags');btn.disabled=true;
+  try{const ac=gAC();if(ac&&ac.state==='suspended')await ac.resume();}catch(e){}
+  await preloadAll(gPs.map(p=>p.code));
+  btn.textContent=T('btnStart');btn.disabled=false;
+  board=Array.from({length:ROWS},()=>Array(COLS).fill(null));
+  turnIdx=0;hints=false;gameOver=false;animating=false;initCheer();
+  // 最初のチームの言語に切り替え
+  const firstTeam=gPs[0];
+  if(firstTeam){
+    currentLang=COUNTRY_LANG[firstTeam.code]||'en';
+    applyLang();
+  }
+  document.getElementById('joinSec').style.display='none';
+  document.getElementById('resultSec').style.display='none';
+  document.getElementById('gameSec').style.display='block';
+  setTimeout(()=>{
+    cv=document.getElementById('gc');cx=cv.getContext('2d');
+    const wrap=document.getElementById('mapwrap');
+    const ww=Math.max(200,wrap.getBoundingClientRect().width||300);
+    CW=Math.max(12,Math.floor((ww-8)/COLS));
+    CH=Math.max(9,Math.floor(CW*0.78));
+    cv.width=COLS*CW;cv.height=ROWS*CH;
+    updLegend();updSB();updBanner();updBorder();renderCheer();drawMap();
+    setLive(T('gameBegin'));
+    startGlobal();startSkip();
+  },200);
+}
+
+function toggleMid(){const p=document.getElementById('midSec');p.style.display=p.style.display==='none'?'block':'none';}
+function doMidJoin(){
+  const nick=document.getElementById('midNick').value.trim();
+  const code=document.getElementById('midSel').value;
+  const err=document.getElementById('midErr');
+  if(!nick){err.textContent=T('errNeedNameMid');return;}
+  if(!code){err.textContent=T('errNeedCountryMid');return;}
+  err.textContent='';
+  const nation=findC(code);if(!nation)return;
+  const ex=gPs.find(p=>p.id===code);
+  if(ex){ex.nicks.push(nick);}
+  else{if(gPs.length>=8){err.textContent=T('errMaxMid');return;}const np={id:code,code,name:nation.n,nicks:[nick],col:PAL[gPs.length%8]};gPs.push(np);players.push(np);cheerData[code]=25;}
+  document.getElementById('midNick').value='';document.getElementById('midSel').value='';
+  document.getElementById('midSec').style.display='none';
+  loadImg(code).then(i=>{
+    if(i)IR[code]=i;drawMap();updSB();updLegend();renderCheer();
+    const msg=ex?T('joinedTeam',nation.n):T('joinedMsg',nation.n);
+    showEntry(code,nick,nation.n,msg);
+  });
+  updLegend();updSB();renderCheer();setLive(T('midJoined',nick,nation.n));
+}
+
+function confirmReset(){if(confirm(T('resetConfirm')))doReset();}
+function doReset(){
+  stopSkip();if(gTmr)clearInterval(gTmr);
+  players=[];gPs=[];board=null;turnIdx=0;gameOver=false;animating=false;
+  currentLang='en';applyLang();
+  document.getElementById('chips').innerHTML='';
+  document.getElementById('startBtn').disabled=true;
+  document.getElementById('errMsg').textContent='';
+  document.getElementById('ctSelect').value='';
+  document.getElementById('gameSec').style.display='none';
+  document.getElementById('resultSec').style.display='none';
+  document.getElementById('joinSec').style.display='block';
+}
+function toggleHint(){
+  hints=!hints;
+  const b=document.getElementById('hintBtn');
+  if(b)b.textContent=hints?T('hintOff'):T('hint');
+  drawMap();
+}
+let rszT=null;
+window.addEventListener('resize',()=>{if(!cv||!board)return;clearTimeout(rszT);rszT=setTimeout(()=>{const w=document.getElementById('mapwrap');const ww=Math.max(200,w.getBoundingClientRect().width||300);CW=Math.max(12,Math.floor((ww-8)/COLS));CH=Math.max(9,Math.floor(CW*0.78));cv.width=COLS*CW;cv.height=ROWS*CH;drawMap();},300);});
+
+// 初期UI適用
+applyLang();
+</script>
+</body>
+</html>
